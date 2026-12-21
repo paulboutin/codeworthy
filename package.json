@@ -43,7 +43,7 @@
     "jsonc-parser": "3.3.1",
     "oxlint": "1.92.0",
     "oxlint-tsgolint": "7.0.2006",
-    "parse5": "7.3.0",
+    "parse5": "8.1.1",
     "web-tree-sitter": "0.27.2",
     "zod": "4.6.7"
   },
@@ -53,5 +53,10 @@
     "@types/node": "24.19.2",
     "prettier": "3.9.10",
     "typescript": "6.0.3"
+  },
+  "overrides": {
+    "@types/jsdom": {
+      "parse5": "$parse5"
+    }
   }
 }

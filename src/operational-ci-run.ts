@@ -1,7 +1,8 @@
 import { readFileSync, mkdirSync, writeFileSync, cpSync } from "node:fs";
 import { join } from "node:path";
 import { randomUUID } from "node:crypto";
-import { digest, type Repo } from "./files.ts";
+import { operationalFile } from "./paths.ts";
+import { digest, safeFile, type Repo } from "./files.ts";
 import { sourceIdentity, targetArtifact } from "./operational-build.ts";
 import {
   operationalGateConfig,
@@ -19,7 +20,7 @@ export function checkOperationalGate(
   baseline?: string,
 ) {
   const text = readFileSync(
-    join(repo.root, ".crap-operational-ci.json"),
+    safeFile(repo.root, operationalFile(repo.root)),
     "utf8",
   );
 
@@ -116,7 +117,7 @@ export async function runOperationalCI(
 ) {
   const directory = join(
     repo.root,
-    ".crap-local",
+    ".codeworthy-local",
     "operational-ci",
     randomUUID(),
   );
@@ -126,7 +127,7 @@ export async function runOperationalCI(
   try {
     operationalGateConfig.parse(
       JSON.parse(
-        readFileSync(join(repo.root, ".crap-operational-ci.json"), "utf8"),
+        readFileSync(safeFile(repo.root, operationalFile(repo.root)), "utf8"),
       ),
     );
 

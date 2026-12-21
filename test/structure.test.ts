@@ -24,7 +24,7 @@ import { codeReport } from "../src/code-report.ts";
 import { scan } from "../src/scan.ts";
 
 function fixture(t: TestContext) {
-  const root = mkdtempSync(join(tmpdir(), "crap-structure-policy-"));
+  const root = mkdtempSync(join(tmpdir(), "codeworthy-structure-policy-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   git(root, "init", "-b", "main");
 
@@ -39,13 +39,13 @@ function inspect(root: string) {
   return { result, findings: sink.data.findings };
 }
 
-test("structure checks reject misplaced and oversized files without changing CRAP", (t) => {
-  const root = mkdtempSync(join(tmpdir(), "crap-structure-"));
+test("structure checks reject misplaced and oversized files without changing risk scores", (t) => {
+  const root = mkdtempSync(join(tmpdir(), "codeworthy-structure-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   git(root, "init", "-b", "main");
   mkdirSync(join(root, "src"));
   writeFileSync(
-    join(root, ".crap.json"),
+    join(root, ".codeworthy.json"),
     JSON.stringify({
       structure: {
         include: ["**/*.ts"],
@@ -62,7 +62,7 @@ test("structure checks reject misplaced and oversized files without changing CRA
   const before = capturePatterns(repository(root));
   assert.deepEqual(
     before.data.findings
-      .filter((f) => f.tool === "CRAP structure")
+      .filter((f) => f.tool === "Codeworthy structure")
       .map((f) => f.rule)
       .sort(),
     ["structure/allowed-path", "structure/max-lines"],
@@ -76,7 +76,7 @@ test("structure checks reject misplaced and oversized files without changing CRA
   );
   const after = capturePatterns(repository(root));
   assert.equal(
-    after.data.findings.filter((f) => f.tool === "CRAP structure").length,
+    after.data.findings.filter((f) => f.tool === "Codeworthy structure").length,
     0,
   );
   assert.equal(after.lint.error, null);
@@ -85,7 +85,7 @@ test("structure checks reject misplaced and oversized files without changing CRA
 test("baseline allowances must shrink and disappear, and do not follow renames", (t) => {
   const root = fixture(t);
   const file = join(root, "large.py");
-  const config = join(root, ".crap.json");
+  const config = join(root, ".codeworthy.json");
   const baseline = new Map([["large.py", 4]]);
 
   const save = () =>
@@ -128,7 +128,7 @@ test("counting is language-independent, includes comments, and binds custom inpu
   const root = fixture(t);
   const file = join(root, "value.custom");
   writeFileSync(
-    join(root, ".crap.json"),
+    join(root, ".codeworthy.json"),
     JSON.stringify({
       structure: {
         include: ["**/*.custom"],
@@ -159,7 +159,7 @@ test("counting is language-independent, includes comments, and binds custom inpu
 test("unreadable sources fail explicitly while tracked deletions require only baseline cleanup", (t) => {
   const root = fixture(t);
   writeFileSync(
-    join(root, ".crap.json"),
+    join(root, ".codeworthy.json"),
     JSON.stringify({ structure: { baseline: { "link.ts": 401 } } }),
   );
   writeFileSync(join(root, "actual.ts"), "export const value = 1;");
@@ -175,7 +175,7 @@ test("unreadable sources fail explicitly while tracked deletions require only ba
   rmSync(join(root, "actual.ts"));
   assert.equal(inspect(root).result?.files, 0);
   assert.equal(inspect(root).findings[0].rule, "structure/baseline-stale");
-  writeFileSync(join(root, ".crap.json"), JSON.stringify({ structure: {} }));
+  writeFileSync(join(root, ".codeworthy.json"), JSON.stringify({ structure: {} }));
   assert.equal(inspect(root).result?.violations, 0);
 });
 
@@ -217,9 +217,9 @@ test("structure configuration rejects ambiguous paths and invalid limits, and st
   const root = fixture(t);
   assert.equal(inspect(root).result, undefined);
   writeFileSync(
-    join(root, ".crap.json"),
+    join(root, ".codeworthy.json"),
     JSON.stringify({
-      structure: { include: ["**"], exclude: [".crap.json"], maxLines: 1 },
+      structure: { include: ["**"], exclude: [".codeworthy.json"], maxLines: 1 },
     }),
   );
   writeFileSync(join(root, "constructor"), "one\ntwo");
@@ -230,7 +230,7 @@ test("structure violations fail project checks and remain visible as file-level 
   const root = fixture(t);
   writeFileSync(join(root, ".gitignore"), "out.info\n");
   writeFileSync(
-    join(root, ".crap.json"),
+    join(root, ".codeworthy.json"),
     JSON.stringify({
       report: "out.info",
       structure: { maxLines: 1 },
@@ -276,11 +276,11 @@ test("structure violations fail project checks and remain visible as file-level 
   const oldPolicy = patterns.policy;
 
   const config = configSchema.parse(
-    JSON.parse(readFileSync(join(root, ".crap.json"), "utf8")),
+    JSON.parse(readFileSync(join(root, ".codeworthy.json"), "utf8")),
   );
 
   config.structure!.maxLines = 2;
-  writeFileSync(join(root, ".crap.json"), JSON.stringify(config));
+  writeFileSync(join(root, ".codeworthy.json"), JSON.stringify(config));
   const changedRepo = repository(root);
   assert.equal(latestPatterns(changedRepo, snapshot.input), undefined);
   const passed = await projectCheck(changedRepo, "approved policy change");

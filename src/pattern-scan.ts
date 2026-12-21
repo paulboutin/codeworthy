@@ -40,7 +40,7 @@ export function capturePatterns(
       : "Oxlint: " + lint.files + " JavaScript / TypeScript files checked.",
   );
   applyStructure(repo, sink, lint);
-  const temp = mkdtempSync(join(tmpdir(), "crap-patterns-"));
+  const temp = mkdtempSync(join(tmpdir(), "codeworthy-patterns-"));
 
   try {
     for (const [tool, run] of [

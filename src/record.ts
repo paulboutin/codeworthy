@@ -7,6 +7,7 @@ import {
 
 export { SuiteFailed } from "./coverage-multi.ts";
 
+import { projectFile } from "./paths.ts";
 import { spawnSync } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import { join, resolve } from "node:path";
@@ -33,7 +34,8 @@ export function record(
     JSON.stringify([command, ...args]) !== JSON.stringify(repo.config.command)
   )
     throw Error(
-      "Command must match the designated suite command in .crap.json",
+      "Command must match the designated suite command in " +
+        projectFile(repo.root),
     );
 
   if (repo.config.additionalSuites)
@@ -97,7 +99,7 @@ if (import.meta.main) {
   const [report, separator, command, ...args] = process.argv.slice(2);
 
   if (!report || separator !== "--" || !command)
-    throw Error("Usage: crap-coverage REPORT -- COMMAND [ARGS...]");
+    throw Error("Usage: codeworthy-coverage REPORT -- COMMAND [ARGS...]");
   console.log(
     JSON.stringify(record(repository(process.cwd()), report, command, args)),
   );

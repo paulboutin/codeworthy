@@ -48,13 +48,13 @@ Use a read-only `toolchain` command that prints the actual tool version. The rec
 4. Run the project checker from that checkout:
 
    ```bash
-   node /path/to/crap-mcp/dist/project-check.js "relay and native coverage"
+   node /path/to/codeworthy/dist/project-check.js "relay and native coverage"
    ```
 
    The recorder CLI also runs the entire configured plan while keeping the original primary command contract:
 
    ```bash
-   node /path/to/crap-mcp/dist/record.js apps/relay/coverage/lcov.info -- npm --prefix apps/relay run test:coverage
+   node /path/to/codeworthy/dist/record.js apps/relay/coverage/lcov.info -- npm --prefix apps/relay run test:coverage
    ```
 
 5. Review the saved baseline with `review_changes` and `format:"markdown"`. The card shows each coverage suite independently. An iOS pass cannot substitute for a relay failure; all suites are required. The project checker still runs its lint, QA, benchmark and source-analysis gates.
@@ -63,13 +63,13 @@ A source directory belongs to one additional suite, or to the primary suite if i
 
 ## Provenance and failures
 
-Multi-suite receipts bind to the exact Git commit and all Git-visible inputs, including Xcode project and scheme files. A new commit invalidates current coverage even if source bytes happen to match. Stored function evidence identifies its coverage suite; the combined label lists all configured suites. An immutable copy of each accepted combined receipt lives under the checkout's Git metadata in `crap-mcp-local-v2/coverage-runs/`.
+Multi-suite receipts bind to the exact Git commit and all Git-visible inputs, including Xcode project and scheme files. A new commit invalidates current coverage even if source bytes happen to match. Stored function evidence identifies its coverage suite; the combined label lists all configured suites. An immutable copy of each accepted combined receipt lives under the checkout's Git metadata in `codeworthy-local-v2/coverage-runs/`.
 
 Every attempt retains checkpoints under `coverage-attempts/`. Failed or interrupted runs leave current combined evidence unavailable; prior receipt files remain intact for historical inspection. Project-check history retains each suite's status. Concurrent multi-suite recorders in the same checkout are refused. If a process is killed, inspect `coverage-lock/owner.json`, verify that process has ended, and remove only that stale lock directory before retrying. Never remove a live recorder's lock.
 
 This is local execution evidence, not a signed or hermetic build attestation. Ignored dependencies, external services and undeclared environment changes are outside the source fingerprint. Keep build settings and scripts tracked and specify the simulator/SDK/configuration used by the command. Do not configure a command that merely copies or touches an old report. There is no ingestion endpoint for arbitrary completed results, nor reuse of one suite's old receipt in a new combined run.
 
-Source CRAP and operational scores remain separate. XCTest or relay coverage does not establish latency, scalability or reliability scores.
+Change Risk and operational scores remain separate. XCTest or relay coverage does not establish latency, scalability or reliability scores.
 
 ## Reproduce the native proof
 

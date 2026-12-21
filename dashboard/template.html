@@ -11,14 +11,14 @@ REPORT_LICENSE
       content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
     />
     <meta name="color-scheme" content="light" />
-    <title>Repository health · CRAP Score</title>
+    <title>Repository health · Codeworthy</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <header>
       <div class="wrap bar">
         <div class="brand">
-          <span class="mark" aria-hidden="true">▥</span> CRAP Score
+          <span class="mark" aria-hidden="true">▥</span> Codeworthy
           <span class="divider"></span
           ><span class="muted-light">Reporting</span>
         </div>
@@ -41,7 +41,7 @@ REPORT_LICENSE
         </article>
         <article>
           <span>Risk hotspots</span><strong id="hot"></strong
-          ><small>Measured CRAP above 30 · <span id="critical-count"></span></small>
+          ><small>Change Risk above 30 · <span id="critical-count"></span></small>
         </article>
         <article>
           <span>Unscored functions</span><strong id="unscored"></strong
@@ -62,17 +62,17 @@ REPORT_LICENSE
         <p id="structure-count"></p>
         <p id="gaps"></p>
         <ul id="audit-notes" hidden></ul>
-        <a href="#function-panel">Explore functions by CRAP score</a>
+        <a href="#function-panel">Explore functions by change risk score</a>
       </section>
-      <section class="panel session" aria-label="Session health">
-        <small class="eyebrow">SESSION GRADE · HIGHER IS BETTER</small>
+      <section class="panel session" aria-label="Codeworthy Score">
+        <small class="eyebrow">CODEWORTHY SCORE · HIGHER IS BETTER</small>
         <h2 id="session-score"></h2>
         <p id="score-scope"></p>
         <details>
-          <summary>How the session score works</summary>
+          <summary>How the Codeworthy Score works</summary>
           <p>
             Each remaining affected function earns up to 2.5 points each for
-            CRAP ≤ 30, complexity below 10, nesting below 4, and the fraction of
+            change risk ≤ 30, complexity below 10, nesting below 4, and the fraction of
             measured lines covered. We average those points across functions.
             Higher is better. Missing coverage gives a range; skipped files
             prevent a grade. This local rubric does not measure correctness or
@@ -139,11 +139,11 @@ REPORT_LICENSE
           <span id="match" aria-live="polite"></span>
         </div>
         <p id="risk-scale">
-          CRAP (Change Risk Anti-Patterns) estimates how risky a function is to
+          Change Risk estimates how risky a function is to
           change from its complexity and test coverage. Lower is better for both
-          CRAP and complexity. The number after the slash is the
+          change risk and complexity. The number after the slash is the
           review threshold. Both measures can exceed it and have no fixed
-          maximum. Complexity starts at 1 and triggers review at 10. CRAP is
+          maximum. Complexity starts at 1 and triggers review at 10. Change Risk is
           high above 30 and critical above 60.
         </p>
         <div class="controls">
@@ -169,8 +169,8 @@ REPORT_LICENSE
                 <th>Function / source</th>
                 <th>Complexity / review at</th>
                 <th>Coverage</th>
-                <th>CRAP / high above</th>
-                <th>CRAP band</th>
+                <th>Change Risk / high above</th>
+                <th>Risk band</th>
               </tr>
             </thead>
             <tbody id="rows"></tbody>
@@ -207,7 +207,7 @@ REPORT_LICENSE
         </section>
       </div>
       <footer>
-        CRAP Score MCP
+        Codeworthy
         <span>Generated report · Rebuild with npm run dashboard</span>
       </footer>
     </main>

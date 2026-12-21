@@ -42,7 +42,7 @@ import {
 } from "../src/operational-ci-run.ts";
 
 function directory(t: TestContext) {
-  const root = mkdtempSync(join(tmpdir(), "crap-collector-test-"));
+  const root = mkdtempSync(join(tmpdir(), "codeworthy-collector-test-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
 
   return root;
@@ -121,11 +121,23 @@ test("policy initialization preserves unrelated settings and refuses to replace 
   assert.match(harnessIdentity(), /^mcp-pinned-pages-v1:[a-f0-9]{64}$/);
 });
 
+test("collector recognizes Codeworthy and pre-rename checkouts before validating build output", (t) => {
+  const root = gitFixture(t);
+  mkdirSync(join(root, "dist"));
+  writeFileSync(join(root, "dist/tracked.js"), "");
+
+  for (const name of ["codeworthy", "crap-score-mcp"]) {
+    writeFileSync(join(root, "package.json"), JSON.stringify({ name }));
+    commit(root);
+    assert.throws(() => buildTarget(root), /Build output must be untracked/);
+  }
+});
+
 test("build identities reject dirty source, wrong projects and symlinked artifacts", (t) => {
   const root = gitFixture(t);
   writeFileSync(join(root, "package.json"), JSON.stringify({ name: "other" }));
   commit(root);
-  assert.throws(() => buildTarget(root), /only runs crap-score-mcp/);
+  assert.throws(() => buildTarget(root), /only runs Codeworthy/);
   const initial = sourceIdentity(root);
   writeFileSync(join(root, "new.ts"), "export const changed = 1;");
   assert.throws(() => sourceIdentity(root), /clean committed/);
@@ -152,8 +164,8 @@ function archivedTarget(t: TestContext) {
   execFileSync("tar", ["-x", "-C", root], { input: archive });
   cpSync(resolve("src"), join(root, "src"), { recursive: true });
   cpSync(
-    resolve(".crap-operational-ci.json"),
-    join(root, ".crap-operational-ci.json"),
+    resolve(".codeworthy-operational-ci.json"),
+    join(root, ".codeworthy-operational-ci.json"),
   );
   writeFileSync(join(root, ".git/info/exclude"), "/node_modules\n");
   symlinkSync(resolve("node_modules"), join(root, "node_modules"), "dir");

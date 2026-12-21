@@ -21,7 +21,10 @@ function grade(summary: Summary) {
     return ["Unrated", summary.rating.split(" · ")[1]];
   const [value, qualifier] = summary.rating.split(" (");
 
-  return [value, qualifier ? "Provisional session health" : "Session health"];
+  return [
+    value,
+    qualifier ? "Provisional Codeworthy Score" : "Codeworthy Score",
+  ];
 }
 
 export function trialStatus(
@@ -58,7 +61,7 @@ export async function scorecard(
     <rect width="680" height="250" rx="16" fill="#f4f7f3"/>
     <path d="M16 0h648q16 0 16 16v124H0V16Q0 0 16 0" fill="#143c37"/>
     <g font-family="sans-serif">
-    <text x="28" y="37" fill="#b7ded0" font-size="18">Code session review</text>
+    <text x="28" y="37" fill="#b7ded0" font-size="18">Codeworthy</text>
     <text x="28" y="104" fill="#fff" font-weight="bold" font-size="49">${escape(value)}</text>
     <text x="652" y="102" fill="#d2eae0" text-anchor="end" font-size="17">${escape(label)}</text>
     ${metric(28, "Changed functions scored", summary.measured + "/" + summary.total)}

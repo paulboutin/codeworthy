@@ -3,7 +3,7 @@
 Use this skill when you need to choose what to work on. It ranks existing findings using complexity, nesting, measured coverage and change risk. You can ask the agent to prioritize frequently changed files or configured critical paths.
 
 ```text
-Use $crap-backlog-triage to pick one maintenance task. Show the function,
+Use $codeworthy-backlog-triage to pick one maintenance task. Show the function,
 the evidence that put it on the list, and how we will know the fix worked.
 ```
 

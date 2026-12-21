@@ -356,7 +356,7 @@ function boundEvidence(repo: ReturnType<typeof repository>) {
 }
 
 test("development workload imports preserve incomplete evidence and never compare across execution modes", (t) => {
-  const dir = realpathSync(mkdtempSync(join(tmpdir(), "crap-development-")));
+  const dir = realpathSync(mkdtempSync(join(tmpdir(), "codeworthy-development-")));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const repo = makeRepo(dir);
   setPolicy(repo);
@@ -388,7 +388,7 @@ test("development workload imports preserve incomplete evidence and never compar
 });
 
 test("imports bind source/project/policy, preserve failed harness evidence, immutable snapshots and shared policies", (t) => {
-  const dir = realpathSync(mkdtempSync(join(tmpdir(), "crap-operational-")));
+  const dir = realpathSync(mkdtempSync(join(tmpdir(), "codeworthy-operational-")));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const repo = makeRepo(join(dir, "a"));
   const other = makeRepo(join(dir, "b"));
@@ -433,10 +433,10 @@ test("imports bind source/project/policy, preserve failed harness evidence, immu
   saveCapture(repo, state.revision, null);
 
   const manifest = JSON.parse(
-    readFileSync(join(repo.root, ".crap-team.json"), "utf8"),
+    readFileSync(join(repo.root, ".codeworthy-team.json"), "utf8"),
   );
 
-  writeFileSync(join(other.root, ".crap-team.json"), JSON.stringify(manifest));
+  writeFileSync(join(other.root, ".codeworthy-team.json"), JSON.stringify(manifest));
   assert.deepEqual(qualityPolicy(other).settings.operational, workloadPolicy());
   assert.equal(operationalReport(other).snapshot, null);
   const updated = qualityPolicy(repo);
@@ -457,7 +457,7 @@ test("imports bind source/project/policy, preserve failed harness evidence, immu
 });
 
 test("import validates units, populations, costs and confidence methods before saving", (t) => {
-  const dir = realpathSync(mkdtempSync(join(tmpdir(), "crap-import-")));
+  const dir = realpathSync(mkdtempSync(join(tmpdir(), "codeworthy-import-")));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const repo = makeRepo(dir);
   setPolicy(repo);
@@ -519,7 +519,7 @@ test("source risk prompts are scoped, stable, omit ignored directories and never
     0,
   );
   assert.equal(inspectOperational("example.ts", source, []).length, 0);
-  const dir = realpathSync(mkdtempSync(join(tmpdir(), "crap-risks-")));
+  const dir = realpathSync(mkdtempSync(join(tmpdir(), "codeworthy-risks-")));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const repo = makeRepo(dir);
   setPolicy(repo);
@@ -533,7 +533,7 @@ test("source risk prompts are scoped, stable, omit ignored directories and never
 
 test("HTTP MCP imports and renders per-project operational scores in dashboard and chat", async (t) => {
   const dir = realpathSync(
-    mkdtempSync(join(tmpdir(), "crap-operational-http-")),
+    mkdtempSync(join(tmpdir(), "codeworthy-operational-http-")),
   );
 
   t.after(() => rmSync(dir, { recursive: true, force: true }));
@@ -778,7 +778,7 @@ test("HTTP MCP imports and renders per-project operational scores in dashboard a
 });
 
 test("raw comparisons expose saturated-score slowdowns and integrity failures without inventing deltas", (t) => {
-  const dir = realpathSync(mkdtempSync(join(tmpdir(), "crap-raw-comparison-")));
+  const dir = realpathSync(mkdtempSync(join(tmpdir(), "codeworthy-raw-comparison-")));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const repo = makeRepo(dir);
   setPolicy(repo);
@@ -839,7 +839,7 @@ test("raw comparisons expose saturated-score slowdowns and integrity failures wi
 });
 
 test("comparisons suppress deltas for demand, cohort and fault changes and retain measured regressions", (t) => {
-  const dir = realpathSync(mkdtempSync(join(tmpdir(), "crap-comparison-")));
+  const dir = realpathSync(mkdtempSync(join(tmpdir(), "codeworthy-comparison-")));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const repo = makeRepo(dir);
   setPolicy(repo);
@@ -896,7 +896,7 @@ test("comparisons suppress deltas for demand, cohort and fault changes and retai
 });
 
 test("confidence requirements and cost basis cannot be bypassed by a scalar reliability ratio", (t) => {
-  const dir = realpathSync(mkdtempSync(join(tmpdir(), "crap-confidence-")));
+  const dir = realpathSync(mkdtempSync(join(tmpdir(), "codeworthy-confidence-")));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const repo = makeRepo(dir);
   setPolicy(repo);
@@ -952,7 +952,7 @@ function taggedEvidence(repo: ReturnType<typeof repository>) {
 }
 
 test("original version-1 snapshots keep their IDs and null measurements remain null after the additive import extension", (t) => {
-  const dir = realpathSync(mkdtempSync(join(tmpdir(), "crap-legacy-")));
+  const dir = realpathSync(mkdtempSync(join(tmpdir(), "codeworthy-legacy-")));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const repo = makeRepo(dir);
 
@@ -988,7 +988,7 @@ test("original version-1 snapshots keep their IDs and null measurements remain n
 });
 
 test("baseline selections retain old evidence, reject conflicts and require the exact integrated revision", (t) => {
-  const dir = realpathSync(mkdtempSync(join(tmpdir(), "crap-baselines-")));
+  const dir = realpathSync(mkdtempSync(join(tmpdir(), "codeworthy-baselines-")));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const repo = makeRepo(dir);
   setPolicy(repo);
@@ -1093,7 +1093,7 @@ test("baseline selections retain old evidence, reject conflicts and require the 
 });
 
 test("suite and routing identity constrain comparison; app builds are explicit source changes", (t) => {
-  const dir = realpathSync(mkdtempSync(join(tmpdir(), "crap-provenance-")));
+  const dir = realpathSync(mkdtempSync(join(tmpdir(), "codeworthy-provenance-")));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const repo = makeRepo(dir);
   setPolicy(repo);

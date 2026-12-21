@@ -23,7 +23,7 @@ TypeScript typechecking.
 From the repository root, with Node and npm on PATH:
 
 ```sh
-bash tools/grammars/build.sh /tmp/crap-rebuilt-grammars
+bash tools/grammars/build.sh /tmp/codeworthy-rebuilt-grammars
 ```
 
 The script installs its pinned tools into a temporary directory, applies the

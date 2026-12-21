@@ -26,7 +26,7 @@ Machado, Oliveira and Fernandes (2009), severity 1.0, applied in linear sRGB.
 
 Shareable evidence is a result, not suite input.
 
-## src/crap-score.ts
+## src/change-risk.ts
 
 This module also runs inside the standalone HTML report. Use the same unrounded score and strict threshold as the scan. Rounding a target percentage first can recommend one too few executable lines.
 

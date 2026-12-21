@@ -133,7 +133,7 @@ test("import arrays compose with existing types without rewriting runtime import
 });
 
 test("real Node coverage binds imported array functions; grammar updates invalidate evidence and preserve saved snapshots", async (t) => {
-  const root = mkdtempSync(join(tmpdir(), "crap-import-array-"));
+  const root = mkdtempSync(join(tmpdir(), "codeworthy-import-array-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   git(root, "init", "-b", "main");
   writeFileSync(join(root, ".gitignore"), "coverage.info\n");
@@ -165,7 +165,7 @@ process.exitCode = result.status ?? 1;
 `,
   );
   writeFileSync(
-    join(root, ".crap.json"),
+    join(root, ".codeworthy.json"),
     JSON.stringify({
       suite: "import-array",
       command: [process.execPath, "run.cjs"],

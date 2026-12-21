@@ -14,9 +14,9 @@ import { join } from "node:path";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 
-const dir = mkdtempSync(join(tmpdir(), "crap-packs-"));
+const dir = mkdtempSync(join(tmpdir(), "codeworthy-packs-"));
 
-process.env.CRAP_DATA_DIR = dir;
+process.env.CODEWORTHY_DATA_DIR = dir;
 
 const custom = join(dir, "languages");
 

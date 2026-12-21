@@ -18,7 +18,7 @@ import {
 import { localClient, callLocal } from "../dist/operational-client.js";
 import { runOperationalCI } from "../dist/operational-ci-run.js";
 
-const root = mkdtempSync(join(tmpdir(), "crap-operational-proof-"));
+const root = mkdtempSync(join(tmpdir(), "codeworthy-operational-proof-"));
 
 console.log("Disposable proof checkout: " + root);
 
@@ -31,19 +31,19 @@ execFileSync("tar", ["-x", "-C", root], { input: archive });
 cpSync(resolve("src"), join(root, "src"), { recursive: true });
 
 const gateConfig = JSON.parse(
-  readFileSync(resolve(".crap-operational-ci.json"), "utf8"),
+  readFileSync(resolve(".codeworthy-operational-ci.json"), "utf8"),
 );
 
 gateConfig.regressions = [{ metric: "page-p95", absolute: 5, percent: 0 }];
 
 writeFileSync(
-  join(root, ".crap-operational-ci.json"),
+  join(root, ".codeworthy-operational-ci.json"),
   JSON.stringify(gateConfig, null, 2) + "\n",
 );
 
 git(root, "init", "-b", "main");
 
-git(root, "config", "user.name", "CRAP synthetic proof");
+git(root, "config", "user.name", "Codeworthy synthetic proof");
 
 git(root, "config", "user.email", "proof@example.invalid");
 

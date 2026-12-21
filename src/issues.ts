@@ -1,3 +1,4 @@
+import { ruleLabel } from "./change-risk.ts";
 import { DatabaseSync } from "node:sqlite";
 import { mkdirSync } from "node:fs";
 import { join } from "node:path";
@@ -114,7 +115,7 @@ export function publish(
     const number = tracker.upsert(
       project,
       marker(id),
-      f.rule + ": " + h.symbol,
+      ruleLabel(f.rule) + ": " + h.symbol,
       body(h, f, head),
       known ? z.number().parse(known.number) : undefined,
     );

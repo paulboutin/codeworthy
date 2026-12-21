@@ -1,6 +1,6 @@
 # Scalability, Performance and Reliability
 
-These three scores describe a **named workload on a specific source, build, configuration and environment**. Each is **0–100, higher is better**. They have separate dashboard sections and chat-card rows. They are not averaged together or combined with function CRAP, the 10-point session grade, Security or Accessibility.
+These three scores describe a **named workload on a specific source, build, configuration and environment**. Each is **0–100, higher is better**. They have separate dashboard sections and chat-card rows. They are not averaged together or combined with Change Risk, the 10-point Codeworthy Score, Security or Accessibility.
 
 ## What each score means
 
@@ -54,7 +54,7 @@ Missing metrics are never assigned zero. If measured metrics contribute 60 point
 
 Qualification checks include service targets, accepted-data integrity, external effects and privacy/reset, plus declared fault cases. The dashboard's “incomplete evidence” label corresponds to the API qualification state `unmeasured`; it does not change the evidence or CI decision.
 
-## What CRAP MCP measures on itself
+## What Codeworthy measures on itself
 
 The [local collector](../operational-dogfood.md) exercises 120 scheduled-arrival report requests and one isolated restart. The current policy measures p95/p99 page latency and restart recovery. It checks retained snapshot bytes, but does not exercise privacy/reset, external effects or maximum sustainable capacity.
 

@@ -1,3 +1,4 @@
+import { teamFiles } from "./paths.ts";
 import { coverageGroup } from "./coverage-attestation.ts";
 import { structureMatches } from "./structure-policy.ts";
 import { grammarVersions } from "./languages.ts";
@@ -13,7 +14,6 @@ import {
   workFiles,
   isMissing,
   supported,
-  teamFile,
 } from "./files.ts";
 import { counts, type Counts } from "./importers.ts";
 import type { Routine } from "./syntax.ts";
@@ -59,7 +59,7 @@ function inputFile(repo: Repo, file: string, allFiles: boolean) {
     !!repo.config.additionalSuites ||
     supported(file, repo.packs) ||
     structureMatches(file, repo.config.structure) ||
-    /(?:^|\/)(?:\.crap\.json|[^/]*lock[^/]*|Package\.swift|pyproject\.toml|Cargo\.toml|go\.(?:mod|sum)|requirements[^/]*\.txt|[^/]*\.(?:js|jsx|mjs|cjs|json))$/.test(
+    /(?:^|\/)(?:[^/]*lock[^/]*|Package\.swift|pyproject\.toml|Cargo\.toml|go\.(?:mod|sum)|requirements[^/]*\.txt|[^/]*\.(?:js|jsx|mjs|cjs|json))$/.test(
       file,
     )
   );
@@ -72,7 +72,7 @@ export function fingerprint(repo: Repo, allFiles = false) {
   ];
 
   for (const file of workFiles(repo)) {
-    if (file === teamFile) continue;
+    if (teamFiles.some((name) => name === file)) continue;
 
     if (!inputFile(repo, file, allFiles)) continue;
 
@@ -179,4 +179,4 @@ export function evidence(
   return run.owners?.[file] ? { ...result, suite: run.owners[file] } : result;
 }
 
-export { score } from "./crap-score.ts";
+export { score } from "./change-risk.ts";

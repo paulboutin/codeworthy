@@ -1,3 +1,4 @@
+import { preferredName } from "./paths.ts";
 import { type Repo, writeJson } from "./files.ts";
 import { randomUUID } from "node:crypto";
 import { join } from "node:path";
@@ -31,8 +32,8 @@ export function reportDocument(json: string) {
     )
     .replace("/* REPORT_JS */", () =>
       asset("../dist/report-view.js").replace(
-        'import { scoreEffect } from "./crap-score.js";',
-        () => asset("../dist/crap-score.js"),
+        'import { findingLabel, ruleLabel, scoreEffect } from "./change-risk.js";',
+        () => asset("../dist/change-risk.js"),
       ),
     )
     .replace("REPORT_PAYLOAD", () => data);
@@ -65,7 +66,11 @@ export function recordedSource(repo: Repo) {
   const json = recordedReportPath(repo.local);
 
   if (lstatSync(json, { throwIfNoEntry: false })?.isFile()) return json;
-  const dir = join(repo.root, ".crap-local");
+
+  const dir = join(
+    repo.root,
+    preferredName(repo.root, ".codeworthy-local", ".crap-local"),
+  );
 
   if (!lstatSync(dir, { throwIfNoEntry: false })?.isDirectory())
     return undefined;

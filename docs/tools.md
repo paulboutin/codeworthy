@@ -6,8 +6,8 @@ Use the [agent skills](index.md) for a normal review. For a custom client or scr
 
 | Tool | Example arguments | Result |
 | --- | --- | --- |
-| `analyze_function_health` | `{"file":"src/crap-score.ts","symbol":"score"}` | Qualified symbol and line range, complexity, nesting, measured/uncovered lines, score, findings and checks. Use a one-based `line` instead of a name to select the innermost function. |
-| `scan_repository_hotspots` | `{"rule":"crap","priority":"churn","limit":10}` | Ranked items, scan progress, skips, snapshot and pagination. Filter by path prefix, rule or coverage (including `unscored`). Order by score, critical paths or file commits over 90 days. |
+| `analyze_function_health` | `{"file":"src/change-risk.ts","symbol":"score"}` | Qualified symbol and line range, complexity, nesting, measured/uncovered lines, score, findings and checks. Use a one-based `line` instead of a name to select the innermost function. |
+| `scan_repository_hotspots` | `{"rule":"change-risk","priority":"churn","limit":10}` | Ranked items, scan progress, skips, snapshot and pagination. Filter by path prefix, rule or coverage (including `unscored`). Order by score, critical paths or file commits over 90 days. |
 | `get_repository_report` | `{"limit":100}` | All assessed functions, including acceptable and unscored ones. Pass the first snapshot ID on subsequent pages. The reporting dashboard uses this tool. |
 | `scan_application_security` | `{"limit":20}` | Independent security score, enabled rule catalog, findings and skipped files. Save the security snapshot for a comparison. |
 | `review_application_security` | `{"snapshot":"<security snapshot>","format":"markdown"}` | Before/after security score, evidence counts, a Markdown card and an HTML finding report. Use data format for finding changes. |
@@ -29,7 +29,7 @@ Capture a worktree snapshot before editing if uncommitted changes exist. A revie
 | `update_project_settings` | Save revised settings using the current settings revision and a reason. |
 | `record_project_learning` | Record a finding and lesson using before/after check evidence. |
 
-Security, accessibility and CRAP use distinct snapshot IDs. Pass each starting snapshot back to its own review tool. Security and accessibility reviews also accept a pinned `current` snapshot for stable pagination.
+Security, accessibility and change risk use distinct snapshot IDs. Pass each starting snapshot back to its own review tool. Security and accessibility reviews also accept a pinned `current` snapshot for stable pagination.
 
 ## Operational evidence
 

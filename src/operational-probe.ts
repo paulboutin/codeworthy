@@ -8,9 +8,9 @@ import { pacedLoad, until, type LoadAttempt } from "./operational-load.ts";
 import { dogfoodProtocol, fixtureSources } from "./operational-protocol.ts";
 
 export function fixture() {
-  const root = mkdtempSync(join(tmpdir(), "crap-operational-"));
+  const root = mkdtempSync(join(tmpdir(), "codeworthy-operational-"));
   git(root, "init", "-b", "main");
-  writeFileSync(join(root, ".gitignore"), ".crap-local/\n");
+  writeFileSync(join(root, ".gitignore"), ".codeworthy-local/\n");
 
   for (const item of fixtureSources())
     writeFileSync(join(root, item.file), item.source);

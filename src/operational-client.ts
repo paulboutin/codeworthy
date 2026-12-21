@@ -16,8 +16,8 @@ export async function localClient(
     stderr: "pipe",
     env: {
       PATH: process.env.PATH ?? "",
-      CRAP_DATA_DIR: join(root, ".crap-local/runtime"),
-      CRAP_LANGUAGE_DIR: join(root, ".crap-local/languages"),
+      CODEWORTHY_DATA_DIR: join(root, ".codeworthy-local/runtime"),
+      CODEWORTHY_LANGUAGE_DIR: join(root, ".codeworthy-local/languages"),
     },
   });
 

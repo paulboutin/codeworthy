@@ -111,7 +111,7 @@ test("Markdown keeps missing evidence explicit and repository text literal", () 
     const card = sessionMarkdown(summary, 0, undefined, []);
     assert.ok(
       card.startsWith(
-        "## " + marker + " " + summary.rating + " · Session health",
+        "## " + marker + " " + summary.rating + " · Codeworthy Score",
       ),
     );
     assert.match(card, /Unmeasured \| Unmeasured \|/);
@@ -127,6 +127,7 @@ test("Markdown keeps missing evidence explicit and repository text literal", () 
   });
 
   const rows = sessionMarkdown(comparable, 0, undefined, []);
+  assert.match(rows, /^### Change Risk$/m);
   assert.ok(rows.includes("| 12.00 | **1.00** | ↓ −11.00 |"));
   assert.ok(rows.includes("| 1.00 | **12.00** | ↑ +11.00 |"));
   assert.ok(rows.includes("| 1.00 | **1.00** | 0.00 |"));

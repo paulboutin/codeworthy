@@ -1,4 +1,14 @@
-import type { Health, Rule } from "./findings.ts";
+import type { Finding, Health, Rule } from "./findings.ts";
+
+export function ruleLabel(rule: string) {
+  return rule === "crap" ? "Change Risk" : rule;
+}
+
+export function findingLabel(f: Finding) {
+  const value = f.rule === "crap" ? f.value.toFixed(2) : f.value;
+
+  return ruleLabel(f.rule) + " · " + value;
+}
 
 export function score(complexity: number, percent: number) {
   return complexity ** 2 * (1 - percent / 100) ** 3 + complexity;
@@ -33,7 +43,7 @@ function missingEvidence(h: Health) {
     reason +
     " Its complexity is " +
     h.complexity +
-    ", but the coverage contribution and total CRAP are unknown."
+    ", but the coverage contribution and total change risk are unknown."
   );
 }
 
@@ -70,14 +80,14 @@ function coverageTarget(h: Health, covered: number, total: number) {
 
   if (h.complexity > 30)
     return (
-      " Even with full measured coverage, CRAP would be " +
+      " Even with full measured coverage, change risk would be " +
       h.complexity +
       ". Reaching 30 requires reducing complexity."
     );
 
   if (h.coverage.basis === "function-entry")
     return (
-      " If the suite exercised this callback, its CRAP would fall to " +
+      " If the suite exercised this callback, its change risk would fall to " +
       h.complexity +
       "."
     );
@@ -93,7 +103,7 @@ function coverageTarget(h: Health, covered: number, total: number) {
     required +
     "/" +
     total +
-    ") would bring CRAP to 30 or below."
+    ") would bring change risk to 30 or below."
   );
 }
 
@@ -102,7 +112,7 @@ export function scoreEffect(h: Health, rule?: Rule) {
     return (
       "The nesting depth of " +
       h.depth +
-      " adds no points by itself. Flattening these branches leaves CRAP unchanged if complexity and measured coverage stay the same."
+      " adds no points by itself. Flattening these branches leaves change risk unchanged if complexity and measured coverage stay the same."
     );
   const { covered, executable } = h.coverage;
 
@@ -117,7 +127,7 @@ export function scoreEffect(h: Health, rule?: Rule) {
       h.complexity +
       " to " +
       (h.complexity - 1) +
-      " would lower CRAP from " +
+      " would lower change risk from " +
       points(h.score) +
       " to " +
       points(score(h.complexity - 1, h.coverage.percent)) +
@@ -139,7 +149,7 @@ function measuredEffect(
   const breakdown =
     gap === 0
       ? observation +
-        ". Coverage adds no points. The entire CRAP score of " +
+        ". Coverage adds no points. The entire change risk score of " +
         h.complexity +
         " comes from complexity."
       : observation +
@@ -147,7 +157,7 @@ function measuredEffect(
         points(gap) +
         " points above the complexity of " +
         h.complexity +
-        ", bringing CRAP to " +
+        ", bringing change risk to " +
         points(measured) +
         ".";
 

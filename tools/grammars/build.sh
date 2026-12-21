@@ -6,7 +6,7 @@ recipe="$(cd "$(dirname "$0")" && pwd)"
 out="${1:?Usage: build.sh OUTPUT_DIRECTORY}"
 mkdir -p "$out"
 out="$(cd "$out" && pwd)"
-build="$(mktemp -d "${TMPDIR:-/tmp}/crap-grammars.XXXXXX")"
+build="$(mktemp -d "${TMPDIR:-/tmp}/codeworthy-grammars.XXXXXX")"
 trap 'rm -rf "$build"' EXIT
 cp "$recipe/package.json" "$recipe/package-lock.json" "$build/"
 (

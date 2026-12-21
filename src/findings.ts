@@ -1,4 +1,4 @@
-import { scoreEffect } from "./crap-score.ts";
+import { scoreEffect } from "./change-risk.ts";
 import type { FindingDetail } from "./finding-detail.ts";
 import { z } from "zod";
 import { digest } from "./files.ts";
@@ -142,9 +142,9 @@ export function findings(h: Health) {
     add(
       "crap",
       h.score,
-      `CRAP ${h.score.toFixed(2)}; ${h.coverage.covered}/${h.coverage.executable} ${coverageUnits(h)}.`,
+      `Change Risk ${h.score.toFixed(2)}; ${h.coverage.covered}/${h.coverage.executable} ${coverageUnits(h)}.`,
       "Inspect uncovered lines and add a behavior test, or simplify a decision.",
-      "Rerun the designated suite and verify CRAP ≤ 30.",
+      "Rerun the designated suite and verify change risk ≤ 30.",
     );
 
   if (h.complexity >= 10)
@@ -207,7 +207,7 @@ export function functionExplanation(h: Health): FindingDetail {
         ? impacts.coverage
         : h.score > 30
           ? impacts.crap
-          : "The measured change risk is within the CRAP threshold. Inspect uncovered behavior and structural findings when changing this function.",
+          : "The measured change risk is within the threshold. Inspect uncovered behavior and structural findings when changing this function.",
     scoring: scoreEffect(h),
     action: h.coverage.uncovered.length
       ? "Exercise a behavior that reaches uncovered lines " +
@@ -215,6 +215,6 @@ export function functionExplanation(h: Health): FindingDetail {
         "."
       : "Keep branch outcomes independently testable and preserve behavior when editing this function.",
     check:
-      "Rerun the designated suite and compare this function’s CRAP, complexity and coverage against its snapshot.",
+      "Rerun the designated suite and compare this function’s change risk, complexity and coverage against its snapshot.",
   };
 }

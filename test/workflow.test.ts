@@ -21,14 +21,14 @@ import { receipt } from "../src/coverage.ts";
 import { z } from "zod";
 
 function fixture(t: TestContext) {
-  const path = realpathSync(mkdtempSync(join(tmpdir(), "crap-test-")));
+  const path = realpathSync(mkdtempSync(join(tmpdir(), "codeworthy-test-")));
   t.after(() => rmSync(path, { recursive: true, force: true }));
   git(path, "init", "-b", "main");
   git(path, "config", "user.name", "Tester");
   git(path, "config", "user.email", "test@example.invalid");
   writeFileSync(join(path, ".gitignore"), "out.info\n");
   writeFileSync(
-    join(path, ".crap.json"),
+    join(path, ".codeworthy.json"),
     JSON.stringify({
       suite: "unit",
       command: [process.execPath, ...suiteArgs()],
@@ -147,7 +147,7 @@ test("a fix stays local across worktrees; an integrated clean scan confirms it",
     (
       await call(client, "scan_repository_hotspots", {
         view: "integration",
-        rule: "crap",
+        rule: "change-risk",
       })
     ).total,
     1,
@@ -162,7 +162,7 @@ test("a fix stays local across worktrees; an integrated clean scan confirms it",
 
   assert.equal(verified.selected.status, "resolved");
   assert.equal(
-    (await call(main, "scan_repository_hotspots", { rule: "crap" })).total,
+    (await call(main, "scan_repository_hotspots", { rule: "change-risk" })).total,
     1,
   );
   git(path, "merge", "--ff-only", "fix");
@@ -172,7 +172,7 @@ test("a fix stays local across worktrees; an integrated clean scan confirms it",
     (
       await call(client, "scan_repository_hotspots", {
         view: "integration",
-        rule: "crap",
+        rule: "change-risk",
       })
     ).total,
     0,
@@ -217,7 +217,7 @@ test("recorder refuses failed, unchanged and racing runs; symlinks are never rea
 
   function attempt(args: string[]) {
     writeFileSync(
-      join(path, ".crap.json"),
+      join(path, ".codeworthy.json"),
       JSON.stringify({ suite: "unit", command: [process.execPath, ...args] }),
     );
 
@@ -247,7 +247,7 @@ test("linked GitHub finding updates one issue and closes only after matching int
   commit(path);
   recordRun(path);
   const main = await connect(t, path);
-  const result = await call(main, "scan_repository_hotspots", { rule: "crap" });
+  const result = await call(main, "scan_repository_hotspots", { rule: "change-risk" });
 
   const repo = repository(path),
     id = result.items[0].id;

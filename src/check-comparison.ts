@@ -3,12 +3,12 @@ import type { Trial } from "./experiments.ts";
 
 function rawComparison(before: CheckRun, after: CheckRun) {
   if (before.policy !== after.policy || before.suite !== after.suite)
-    return "Suite or policy changed; aggregate CRAP is not comparable.";
+    return "The suite or policy changed. Aggregate change risk cannot be compared.";
 
   if (before.metrics?.worst == null || after.metrics?.worst == null)
-    return "Paired CRAP measurements unavailable.";
+    return "Paired change risk measurements unavailable.";
 
-  return `Highest measured CRAP: ${before.metrics.worst.toFixed(2)} → ${after.metrics.worst.toFixed(2)} (${before.metrics.measured}/${before.metrics.total} → ${after.metrics.measured}/${after.metrics.total} functions scored)`;
+  return `Highest measured change risk: ${before.metrics.worst.toFixed(2)} → ${after.metrics.worst.toFixed(2)} (${before.metrics.measured}/${before.metrics.total} → ${after.metrics.measured}/${after.metrics.total} functions scored)`;
 }
 
 function trialSummary(current: Trial, previous?: Trial) {

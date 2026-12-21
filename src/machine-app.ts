@@ -1,3 +1,4 @@
+import { projectFile, teamFile } from "./paths.ts";
 import { coverageSuiteName } from "./coverage-plan.ts";
 import { projectSettings, applyPolicy, edit } from "./quality-policy.ts";
 import { shareProject } from "./project-learning.ts";
@@ -41,7 +42,7 @@ export function machineApp(projects: Projects) {
 
     next();
   });
-  app.get("/health", (_req, res) => res.type("text").send("crap-score-mcp"));
+  app.get("/health", (_req, res) => res.type("text").send("codeworthy"));
   app.get("/", (_req, res) =>
     res
       .type("html")
@@ -62,6 +63,8 @@ export function machineApp(projects: Projects) {
     const repo = projects.repo(req.params.project);
     res.json({
       ...projectSettings(repo),
+      projectFile: projectFile(repo.root),
+      teamFile: teamFile(repo.root),
       suite: coverageSuiteName(repo),
       report: repo.config.report ?? "coverage/lcov.info",
       runs: recentRuns(repo),
@@ -101,7 +104,7 @@ export function machineApp(projects: Projects) {
         input.data.revision,
       );
 
-      res.json({ file: ".crap-team.json", revision });
+      res.json({ file: teamFile(projects.repo(req.params.project).root), revision });
     } catch (error) {
       res.status(409).json({ error: String(error) });
     }

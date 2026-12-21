@@ -1,6 +1,6 @@
 ---
-name: crap-accessibility-review
-description: Use the CRAP Score MCP server to assess accessibility source checks against WCAG and Revised Section 508, check text contrast and colorblind accessibility, compare a patch, and show the accessibility dashboard and chat card.
+name: codeworthy-accessibility-review
+description: Use Codeworthy to assess accessibility source checks against WCAG and Revised Section 508, check text contrast and colorblind accessibility, compare a patch, and show the accessibility dashboard and chat card.
 ---
 
 On the machine service, register the absolute Git checkout using `register_project` and pass its `project` ID on each call. On a stdio connection verify the configured checkout and omit `project`. Read machine project settings for the enabled rules and directory omissions.

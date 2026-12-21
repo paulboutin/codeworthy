@@ -8,7 +8,7 @@ import { Desk } from "../src/service.ts";
 import { saved } from "../src/scan.ts";
 
 test("restart and repeated scans preserve snapshot bytes; pinned pages reuse the validated object", async (t) => {
-  const root = mkdtempSync(join(tmpdir(), "crap-retain-"));
+  const root = mkdtempSync(join(tmpdir(), "codeworthy-retain-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   git(root, "init", "-b", "main");
   writeFileSync(

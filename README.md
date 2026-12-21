@@ -1,8 +1,8 @@
-# CRAP Score MCP
+# Codeworthy
 
-Use **agent skills** to review a Git checkout for **code quality, OWASP-mapped application security, WCAG and Section 508 accessibility, color vision, and measured workload health**. The skills run a local MCP server and bring the results back into your coding session, with source lines, scorecards and detailed finding reports.
+Codeworthy helps coding agents review changes before you ship. Its five skills cover **code review, backlog triage, application security, accessibility and operational health**. A local MCP server brings scorecards, source lines and detailed findings into your coding session.
 
-**[Open the documentation](https://paulboutin.github.io/crap-mcp/)** · [Install and connect](https://paulboutin.github.io/crap-mcp/getting-started/)
+**[Open the documentation](https://paulboutin.github.io/codeworthy/)** · [Install and connect](https://paulboutin.github.io/codeworthy/getting-started/)
 
 ## Choose an agent skill
 
@@ -10,23 +10,23 @@ After installation, open your project in your coding agent and give it one of th
 
 | What you want to do | Try in Codex | Guide |
 | --- | --- | --- |
-| Review a patch for change risk | `Use $crap-development-review to review my patch.` | [Development review](https://paulboutin.github.io/crap-mcp/skills/development-review/) |
-| Inspect application security | `Use $crap-security-review to assess this checkout.` | [Security review](https://paulboutin.github.io/crap-mcp/skills/security-review/) |
-| Check accessibility, contrast and color vision | `Use $crap-accessibility-review to check this UI.` | [Accessibility review](https://paulboutin.github.io/crap-mcp/skills/accessibility-review/) |
-| Review workload capacity, latency and reliability | `Use $crap-operational-review to review my workload evidence.` | [Operational health](docs/operational-health.md) |
-| Pick a maintenance task | `Use $crap-backlog-triage to pick one cleanup.` | [Backlog triage](https://paulboutin.github.io/crap-mcp/skills/backlog-triage/) |
+| Review a patch for change risk | `Use $codeworthy-development-review to review my patch.` | [Development review](https://paulboutin.github.io/codeworthy/skills/development-review/) |
+| Inspect application security | `Use $codeworthy-security-review to assess this checkout.` | [Security review](https://paulboutin.github.io/codeworthy/skills/security-review/) |
+| Check accessibility, contrast and color vision | `Use $codeworthy-accessibility-review to check this UI.` | [Accessibility review](https://paulboutin.github.io/codeworthy/skills/accessibility-review/) |
+| Review workload capacity, latency and reliability | `Use $codeworthy-operational-review to review my workload evidence.` | [Operational health](https://paulboutin.github.io/codeworthy/operational-health/) |
+| Pick a maintenance task | `Use $codeworthy-backlog-triage to pick one cleanup.` | [Backlog triage](https://paulboutin.github.io/codeworthy/skills/backlog-triage/) |
 
-In Claude Code, invoke the same skill with a slash, such as `/crap-security-review`. In OpenCode, ask “Use the crap-security-review skill on this checkout.”
+In Claude Code, invoke the same skill with a slash, such as `/codeworthy-security-review`. In OpenCode, ask “Use the codeworthy-security-review skill on this checkout.”
 
 ## Read the scores
 
 | Score | How to read it | Where to start |
 | --- | --- | --- |
-| Function CRAP | Lower is better. A value of 94.51 against a threshold of 30 calls for review. | [Function CRAP guide](https://paulboutin.github.io/crap-mcp/scores/function-crap/) |
-| Session health | Higher is better, up to 10. Each changed function contributes complexity, nesting, CRAP and coverage evidence. | [Session health guide](https://paulboutin.github.io/crap-mcp/scores/session-health/) |
-| Application security | Higher is better, up to 100. Each enabled OWASP-mapped source match carries a penalty. | [Security score guide](https://paulboutin.github.io/crap-mcp/scores/security/) |
-| Accessibility | Higher is better, up to 100. The report counts known passes and failures and lists pending checks. | [Accessibility score guide](https://paulboutin.github.io/crap-mcp/scores/accessibility/) |
-| Colorblind | Higher is better, up to 100. Each measured pair must meet its contrast target in all three color vision simulations to earn a pass. | [Colorblind score guide](https://paulboutin.github.io/crap-mcp/scores/colorblind/) |
+| Change Risk | Lower is better. A value of 94.51 against a threshold of 30 calls for review. | [Change Risk guide](https://paulboutin.github.io/codeworthy/scores/change-risk/) |
+| Codeworthy Score | Higher is better, up to 10. Each changed function contributes complexity, nesting, change risk and coverage evidence. | [Codeworthy Score guide](https://paulboutin.github.io/codeworthy/scores/session-health/) |
+| Application security | Higher is better, up to 100. Each enabled OWASP-mapped source match carries a penalty. | [Security score guide](https://paulboutin.github.io/codeworthy/scores/security/) |
+| Accessibility | Higher is better, up to 100. The report counts known passes and failures and lists pending checks. | [Accessibility score guide](https://paulboutin.github.io/codeworthy/scores/accessibility/) |
+| Colorblind | Higher is better, up to 100. Each measured pair must meet its contrast target in all three color vision simulations to earn a pass. | [Colorblind score guide](https://paulboutin.github.io/codeworthy/scores/colorblind/) |
 
 ## Scalability, Performance and Reliability
 
@@ -42,7 +42,7 @@ A score measures how eligible observations compare with the project's chosen tar
 
 Measurement and qualification are separate. A section can show **Performance · 100/100** while **Qualification: incomplete evidence** lists missing privacy/reset or external-effects checks. Failed integrity checks block qualification even when latency is good. Missing, stale or rejected metric evidence stays **Unrated** with explicit reasons and bounds; it is never counted as zero.
 
-Configure the workload in **Project settings → Operational health** and use `$crap-operational-review` to inspect or compare imported evidence. The skill does not start production load or fault tests just because you request a score. Fresh imports populate that checkout's live report; baseline selection is explicit and retains earlier snapshots.
+Configure the workload in **Project settings → Operational health** and use `$codeworthy-operational-review` to inspect or compare imported evidence. The skill does not start production load or fault tests just because you request a score. Fresh imports populate that checkout's live report; baseline selection is explicit and retains earlier snapshots.
 
 See the [operational score guide](docs/scores/operational.md) for formulas, examples and interpretation, the [review workflow](docs/operational-health.md) for configuration and imports, and the [optional CI gate](docs/operational-ci.md) for enforcing declared budgets.
 
@@ -52,15 +52,15 @@ Original code and documentation are available under the [MIT license](LICENSE). 
 
 These screenshots follow `describeStatus` in the repo’s [HTTP-status example](test/fixtures/http-status/). Initially the function chooses between ten HTTP status codes, but the only test calls it with `200`. Open the finding to see which lines the test missed.
 
-![Function explorer showing describeStatus at critical risk: complexity 11, 12% coverage, and raw CRAP 94.51 against a threshold of 30.](docs/images/http-status-hotspot.png)
+![Function explorer showing describeStatus at critical risk: complexity 11, 12% coverage, and change risk 94.51 against a threshold of 30.](docs/images/http-status-hotspot.png)
 
-| What changed | Complexity | Measured lines covered | Raw CRAP ↓ |
+| What changed | Complexity | Measured lines covered | Change Risk ↓ |
 | --- | ---: | ---: | ---: |
 | Baseline: one status tested | 11 | 5/43 | 94.51 |
 | Test every supported status and the fallback; keep the function unchanged | 11 | 43/43 | 11.00 |
 | Replace the branches with a table lookup; rerun the same assertions | 2 | 3/3 | 2.00 |
 
-The extra tests closed the coverage gap. The refactor then reduced the number of paths through the function. The session report shows both the final **10/10** grade and the function’s **94.51 → 2.00** raw CRAP change.
+The extra tests closed the coverage gap. The refactor then reduced the number of paths through the function. The session report shows both the final **10/10** grade and the drop in Change Risk from **94.51 to 2.00**.
 
 ![Repository health report for the HTTP-status example after cleanup, showing one assessed function, zero hotspots, and the before/after score.](docs/images/http-status-review.png)
 
@@ -79,39 +79,41 @@ The [finding walkthrough](docs/findings.md#inspect-a-function-recommendation) sh
 Requires Git and Node.js 24.12+ (CI runs Node 24). From the clone root:
 
 ```sh
-git clone https://github.com/paulboutin/crap-mcp.git
-cd crap-mcp
+git clone https://github.com/paulboutin/codeworthy.git
+cd codeworthy
 npm ci
 npm run check
 ```
 
-The last step runs Oxlint, builds the server, records coverage from passing tests, then launches the compiled server as a child process. An MCP client lists its tools, inspects the scoring function, pages through the backlog, and reviews the diff. Set `CRAP_BASE` to a starting revision to review a longer change. CI uses the push or PR base. The gate rejects skipped source, stale/missing evidence and all CRAP, complexity and nesting hotspots. Single-line callbacks can remain unscored when line counts cannot isolate their execution.
+The last step runs Oxlint, builds the server, records coverage from passing tests, then launches the compiled server as a child process. An MCP client lists its tools, inspects the scoring function, pages through the backlog, and reviews the diff. Set `CODEWORTHY_BASE` to a starting revision to review a longer change. CI uses the push or PR base. The gate rejects skipped source, stale/missing evidence and all change risk, complexity and nesting hotspots. Single-line callbacks can remain unscored when line counts cannot isolate their execution.
 
 ## Install once for all your projects (macOS)
 
-From one copy of this repository, run `npm run install:machine`. You need Node.js 24.12+, npm, Git, and Python 3. The installer detects Codex, Claude Code and OpenCode on PATH. The installer builds a private runtime under `~/.local/share/crap-mcp`, starts one per-user launchd service at login, connects detected clients to the same HTTP endpoint, and links the CRAP, security, accessibility and operational review skills in the user skill directories. Rerun the installer from an updated checkout to upgrade. Target projects need no copy of this server, dependencies or Codex config. If a project has an old project-local `crap_score` stdio override, remove that override to use the machine connection.
+From one copy of this repository, run `npm run install:machine`. You need Node.js 24.12+, npm, Git, and Python 3. The installer detects Codex, Claude Code and OpenCode on PATH. The installer builds a private runtime under `~/.local/share/codeworthy`, starts one per-user launchd service at login, connects detected clients to the same HTTP endpoint, and links all five Codeworthy skills in the user skill directories. Rerun the installer from an updated checkout to upgrade. Target projects need no copy of this server, dependencies or Codex config. Remove any project-local stdio override before using the machine connection.
 
-Use the same skills in each harness. In Claude Code run `/crap-development-review` or `/crap-backlog-triage`. In OpenCode ask “Use the crap-development-review skill on this checkout.” In Codex use `$crap-development-review`. The installer links one canonical copy into `~/.agents/skills` and Claude Code’s `~/.claude/skills` (or `CLAUDE_CONFIG_DIR/skills`). OpenCode also discovers the shared agents directory. If you install another client later, run `bash ~/.local/share/crap-mcp/current/scripts/connect-clients.sh`. For a foreground service, point each client's HTTP MCP entry at its `/mcp` endpoint and install the skill folders in that client’s supported skill directory.
+**Upgrading an existing installation?** [Update your checkout and skills](https://paulboutin.github.io/codeworthy/getting-started/#upgrade-an-existing-installation). Codeworthy reads older project files and reuses existing connections. New projects use `.codeworthy.json` and `.codeworthy-team.json`.
+
+Use the same skills in each harness. In Claude Code run `/codeworthy-development-review` or `/codeworthy-backlog-triage`. In OpenCode ask “Use the codeworthy-development-review skill on this checkout.” In Codex use `$codeworthy-development-review`. The installer links one canonical copy into `~/.agents/skills` and Claude Code’s `~/.claude/skills` (or `CLAUDE_CONFIG_DIR/skills`). OpenCode also discovers the shared agents directory. If you install another client later, run `bash ~/.local/share/codeworthy/current/scripts/connect-clients.sh`. For a foreground service, point each client's HTTP MCP entry at its `/mcp` endpoint and install the skill folders in that client’s supported skill directory.
 
 At the end of a development review, the skill requests `review_changes` with `format:"markdown"` and displays the returned card in its reply. It includes the session score, coverage evidence, QA and benchmark results for the matching check, and a link to the standalone report.
 
-Open a new Codex chat in a trusted Git checkout and ask **“Use $crap-development-review on this change”** or **“Use $crap-backlog-triage in this project.”** The skill calls `register_project` with the checkout path. Registration returns a stable ID for that path. Every subsequent analysis call supplies that ID, so concurrent chats and linked worktrees keep separate targets. The picker at [the local dashboard](http://127.0.0.1:47731/) lists the registered checkout paths and opens the most recent report generated with `npm run dashboard` for that checkout. **View live checkout** shows the current source and designated suite. Projects without a recorded report open the live view. Reload to discover newly registered projects. For a task comparison, open `/?project=<id>&snapshot=<starting-snapshot>`.
+Open a new Codex chat in a trusted Git checkout and ask **“Use $codeworthy-development-review on this change”** or **“Use $codeworthy-backlog-triage in this project.”** The skill calls `register_project` with the checkout path. Registration returns a stable ID for that path. Every subsequent analysis call supplies that ID, so concurrent chats and linked worktrees keep separate targets. The picker at [the local dashboard](http://127.0.0.1:47731/) lists the registered checkout paths and opens the most recent report generated with `npm run dashboard` for that checkout. **View live checkout** shows the current source and designated suite. Projects without a recorded report open the live view. Reload to discover newly registered projects. For a task comparison, open `/?project=<id>&snapshot=<starting-snapshot>`.
 
-Structural findings work immediately for TypeScript, TSX and Swift. For numeric CRAP scores, configure each project's coverage command and record its passing suite (below). The installed recorder is at `~/.local/share/crap-mcp/current/dist/record.js`. Registering a project writes its path to the local catalog and saves analysis under its Git directory. The machine service listens only on loopback and is intended for a trusted single-user workstation. Local processes can access registered reports and register checkouts. The browser cannot register a project through the picker.
+Structural findings work immediately for TypeScript, TSX and Swift. For numeric change risk scores, configure each project's coverage command and record its passing suite (below). The installed recorder is at `~/.local/share/codeworthy/current/dist/record.js`. Registering a project writes its path to the local catalog and saves analysis under its Git directory. The machine service listens only on loopback and is intended for a trusted single-user workstation. Local processes can access registered reports and register checkouts. The browser cannot register a project through the picker.
 
-For other platforms or development, run `npm ci && npm run machine` in one server checkout, then run `codex mcp add crap_score --url http://127.0.0.1:47731/mcp` and install the skill folders in your user skills directory. The foreground service uses the same catalog and API. `CRAP_PORT` and `CRAP_DATA_DIR` override the foreground defaults.
+For other platforms or development, run `npm ci && npm run machine` in one server checkout, then run `codex mcp add codeworthy --url http://127.0.0.1:47731/mcp` and install the skill folders in your user skills directory. The foreground service uses the same catalog and API. `CODEWORTHY_PORT` and `CODEWORTHY_DATA_DIR` override the foreground defaults.
 
 ## Project settings, checks and agent feedback
 
-Select the checkout in the dashboard, then open **Project settings**. Settings and check history start local to each checkout. A checked-in team manifest supplies shared settings and lessons. Adjust the maximum raw CRAP per function, minimum measured line coverage per function, and the enabled Oxlint and native lint rules/tools. Save to apply them to the next check. The settings page records newly enabled and removed rules, language packs and target changes. A stale browser tab must reload before saving. The standard dashboard risk bands and session grading rubric still use the documented cross-project thresholds.
+Select the checkout in the dashboard, then open **Project settings**. Settings and check history start local to each checkout. A checked-in team manifest supplies shared settings and lessons. Adjust the maximum change risk per function, minimum measured line coverage per function, and the enabled Oxlint and native lint rules/tools. Save to apply them to the next check. The settings page records newly enabled and removed rules, language packs and target changes. A stale browser tab must reload before saving. The standard dashboard risk bands and session grading rubric still use the documented cross-project thresholds.
 
-For checkout-specific directory omissions, enter one literal path per line under **Directory omissions**, such as `src/generated/` or `fixtures/legacy/`. The MCP skips those subtrees in scans, coverage imports and bundled Oxlint checks. The checked-in `.crap.json` field `exclude` supplies additional shared source-analysis prefixes. Native linters and arbitrary test commands use their own ignore settings. Start a new baseline and record fresh coverage after changing scope.
+For checkout-specific directory omissions, enter one literal path per line under **Directory omissions**, such as `src/generated/` or `fixtures/legacy/`. The MCP skips those subtrees in scans, coverage imports and bundled Oxlint checks. The checked-in `.codeworthy.json` field `exclude` supplies additional shared source-analysis prefixes. Native linters and arbitrary test commands use their own ignore settings. Start a new baseline and record fresh coverage after changing scope.
 
-For a rule unique to your project, enable a catalog rule in settings or add a custom rule to the project's linter configuration and run that linter through `.crap.json`'s `checks` array. The project check history records the command's exit status.
+For a rule unique to your project, enable a catalog rule in settings or add a custom rule to the project's linter configuration and run that linter through `.codeworthy.json`'s `checks` array. The project check history records the command's exit status.
 
 ### File size and directory policy
 
-Projects can opt into `structure` in `.crap.json`. It runs in `project-check`, appears in MCP `scan_code_patterns` and the dashboard's **Code patterns**, and fails the check independently of numeric CRAP scores. `get_project_settings` exposes the active policy; edit `.crap.json` to change it. Ordinary lint suppressions do not disable these checks. This first increment checks file locations and size; it does not resolve imports, enforce dependency layers, or detect cycles.
+Projects can opt into `structure` in `.codeworthy.json`. It runs in `project-check`, appears in MCP `scan_code_patterns` and the dashboard's **Code patterns**, and fails the check independently of numeric change risk scores. `get_project_settings` exposes the active policy; edit `.codeworthy.json` to change it. Ordinary lint suppressions do not disable these checks. This first increment checks file locations and size; it does not resolve imports, enforce dependency layers, or detect cycles.
 
 ```json
 {
@@ -132,30 +134,30 @@ Paths and globs are normalized and relative to the Git checkout. The first match
 
 Baseline entries are exact filenames and current nonblank-line counts, checked into the policy for review. An oversized file may remain at its recorded count but cannot grow. After shrinking it, lower its allowance to the new count; once it meets the normal limit, remove the entry. Stale entries fail, including deleted or excluded paths. A renamed file is assessed as new and receives no inherited allowance. The checker never rewrites the baseline. Adding or raising an allowance is an explicit policy change that requires review; CI cannot prevent someone from deliberately weakening its own configuration.
 
-CRAP MCP uses 400 lines for production and 800 for tests. Its two existing oversized files are explicitly baselined. Run `node --test test/structure.test.ts` for the policy regressions and `npm run check` for the complete gate. Project architecture and verification conventions belong in `AGENTS.md`; this executable policy supplies the enforcement.
+Codeworthy uses 400 lines for production and 800 for tests. Its two existing oversized files are explicitly baselined. Run `node --test test/structure.test.ts` for the policy regressions and `npm run check` for the complete gate. Project architecture and verification conventions belong in `AGENTS.md`; this executable policy supplies the enforcement.
 
 ### Comments, repairs and agent guidance
 
-New projects enable `crap/no-comments`: ordinary JavaScript/TypeScript line, block, JSDoc and JSX comments fail lint. Existing saved policies retain their selections until explicitly changed in **Project settings**. CRAP MCP's own team policy uses the strict default. The exceptions are shebangs, legal notices beginning with `Copyright`, `SPDX-License-Identifier:`, `@license` or `@preserve`, and these functional directives: exact `prettier-ignore`, `@ts-check`, triple-slash `reference` with one `types`, `path` or `lib` attribute, `@jsxImportSource`, `@jsxRuntime`, `sourceMappingURL`, and pure annotations. These checks recognize syntax; they cannot authenticate a legal notice. Suppression comments and prose prefixed with a tooling keyword are not allowlisted. No rule automatically deletes comments.
+New projects enable `codeworthy/no-comments`: ordinary JavaScript/TypeScript line, block, JSDoc and JSX comments fail lint. Existing saved policies retain their selections until explicitly changed in **Project settings**. Codeworthy's own team policy uses the strict default. The exceptions are shebangs, legal notices beginning with `Copyright`, `SPDX-License-Identifier:`, `@license` or `@preserve`, and these functional directives: exact `prettier-ignore`, `@ts-check`, triple-slash `reference` with one `types`, `path` or `lib` attribute, `@jsxImportSource`, `@jsxRuntime`, `sourceMappingURL`, and pure annotations. These checks recognize syntax; they cannot authenticate a legal notice. Suppression comments and prose prefixed with a tooling keyword are not allowlisted. No rule automatically deletes comments.
 
-`crap/no-unchecked-type-assertion` also defaults on. It rejects `as T` and `<T>` assertions, allowing `as const`; checked narrowing, validated boundaries and `satisfies` remain available. It replaces the default requirement for a `SAFETY:` comment. The original vendored safety-comment rule remains available for existing policies, but settings reject combining it with the comment ban.
+`codeworthy/no-unchecked-type-assertion` also defaults on. It rejects `as T` and `<T>` assertions, allowing `as const`; checked narrowing, validated boundaries and `satisfies` remain available. It replaces the default requirement for a `SAFETY:` comment. The original vendored safety-comment rule remains available for existing policies, but settings reject combining it with the comment ban.
 
-`crap/no-ambient-scheduling` is opt-in. It rejects direct global `setTimeout`, `setInterval`, `requestAnimationFrame` and `requestIdleCallback` calls, including static access through `window`, `globalThis`, `self` and `global`. Local bindings and imported scheduler APIs are left to their owning project's contract. This is a syntax restriction: aliases, dynamic property names, indirect calls and imports from timer modules are not traced, and it cannot distinguish a legitimate animation from an ordering workaround. Enable it where the architecture requires explicit scheduler ownership. Do not merely wrap an arbitrary delay to silence the rule.
+`codeworthy/no-ambient-scheduling` is opt-in. It rejects direct global `setTimeout`, `setInterval`, `requestAnimationFrame` and `requestIdleCallback` calls, including static access through `window`, `globalThis`, `self` and `global`. Local bindings and imported scheduler APIs are left to their owning project's contract. This is a syntax restriction: aliases, dynamic property names, indirect calls and imports from timer modules are not traced, and it cannot distinguish a legitimate animation from an ordering workaround. Enable it where the architecture requires explicit scheduler ownership. Do not merely wrap an arbitrary delay to silence the rule.
 
 Diagnostics direct agents to fix the responsible code and add a regression test for the observed failure. MCP initialization instructions and the review and triage skills require a failing-before/passing-after result for behavioral fixes, and an in-place update to the project's applicable `AGENTS.md` when its durable workflow changes. An agent-file edit should name the enforcing command or check, not leave a repair instruction for a future agent. Documentation-only cleanup needs no invented behavior test. Detailed reference material belongs in project documentation; [source invariants](docs/source-invariants.md) retains the explanations moved out of this server's source.
 
 These rules do not prove that a root cause was fixed. Deleting a comment cannot satisfy an independent code-pattern rule or regression test. Standard Oxlint inline suppression and configuration changes can still disable lint diagnostics; review policy changes and run the configured checks in CI. The rules currently cover JavaScript/TypeScript, not comments in every language supported by the metrics engine.
 
-The development-review and backlog-triage skills probe the service before use and start the installed launch agent when it is offline. They register the current checkout, read its recent results, enable any required optional parser, then capture a baseline. Development review records each attempted change and reruns the checks. Backlog triage records the starting evidence and uses earlier outcomes when choosing a task. Example: **“Use $crap-development-review, enable Python for this project, and check my change.”**
+The development-review and backlog-triage skills probe the service before use and start the installed launch agent when it is offline. They register the current checkout, read its recent results, enable any required optional parser, then capture a baseline. Development review records each attempted change and reruns the checks. Backlog triage records the starting evidence and uses earlier outcomes when choosing a task. Example: **“Use $codeworthy-development-review, enable Python for this project, and check my change.”**
 
 From the target checkout, run the same workflow manually:
 
 ```sh
-bash ~/.local/share/crap-mcp/current/scripts/ensure-service.sh
-node ~/.local/share/crap-mcp/current/dist/project-check.js "Covered the empty-input branch"
+bash ~/.local/share/codeworthy/current/scripts/ensure-service.sh
+node ~/.local/share/codeworthy/current/dist/project-check.js "Covered the empty-input branch"
 ```
 
-The checker runs the bundled Oxlint rules on JS/TS, any opted-in native linters and the project's extra checks, then wraps the designated test command with the coverage recorder. Set `report` in `.crap.json` when the report path differs from `coverage/lcov.info`. The optional `checks` field accepts argument arrays, e.g. `"checks": [["npm", "run", "typecheck"]]`. These commands run from the target checkout when the agent or developer invokes the CLI. For a foreground installation, use `node /path/to/crap-mcp/dist/project-check.js "attempt"`. Standard Oxlint correctness defaults also apply. Native linters use their own project configuration.
+The checker runs the bundled Oxlint rules on JS/TS, any opted-in native linters and the project's extra checks, then wraps the designated test command with the coverage recorder. Set `report` in `.codeworthy.json` when the report path differs from `coverage/lcov.info`. The optional `checks` field accepts argument arrays, e.g. `"checks": [["npm", "run", "typecheck"]]`. These commands run from the target checkout when the agent or developer invokes the CLI. For a foreground installation, use `node /path/to/codeworthy/dist/project-check.js "attempt"`. Standard Oxlint correctness defaults also apply. Native linters use their own project configuration.
 
 The CLI records its Node executable, version and architecture and prepends that executable's directory to child `PATH`. Select the intended native Node before installing dependencies and invoking the checker; npm and test workers then keep that runtime even when the shell has another Node earlier in its original path.
 
@@ -163,11 +165,11 @@ Each attempt retains immutable checkpoints before the potentially blocking stage
 
 Independent files use fresh parser state and a five-second cooperative parsing budget. Security and accessibility checks also run in separate processes with a two-minute deadline, so an unresponsive native grammar cannot block check recording indefinitely. A timed-out parse is unassessed; a whole-check timeout records an incomplete source check without inventing file-level results or a passing score. These limits do not shorten the designated test suite.
 
-Each attempt logs its note, time, commit, suite, policy ID, available lint counts by rule, native command exit status, coverage receipt, measured lines/functions, highest CRAP and target violations. Failed tests log a failed attempt without borrowing an earlier score. Missing coverage or a partial scan yields incomplete evidence. The checker exits nonzero for failed or incomplete runs. The dashboard and `get_project_settings` show the latest 30 attempts. Compare runs with the same suite and policy and use the function diff for attribution. This is local, retrievable feedback for the next agent session. Rules change through explicit settings edits.
+Each attempt logs its note, time, commit, suite, policy ID, available lint counts by rule, native command exit status, coverage receipt, measured lines/functions, highest change risk and target violations. Failed tests log a failed attempt without borrowing an earlier score. Missing coverage or a partial scan yields incomplete evidence. The checker exits nonzero for failed or incomplete runs. The dashboard and `get_project_settings` show the latest 30 attempts. Compare runs with the same suite and policy and use the function diff for attribution. This is local, retrievable feedback for the next agent session. Rules change through explicit settings edits.
 
 ## Compare behavior and performance after a cleanup
 
-Ask **“Use $crap-development-review to baseline this cleanup, replay the acceptance checks, compare performance, and log what we learned.”** In `.crap.json`, configure named workloads with a version and an argument array. For example:
+Ask **“Use $codeworthy-development-review to baseline this cleanup, replay the acceptance checks, compare performance, and log what we learned.”** In `.codeworthy.json`, configure named workloads with a version and an argument array. For example:
 
 ```json
 "experiments": [
@@ -176,13 +178,13 @@ Ask **“Use $crap-development-review to baseline this cleanup, replay the accep
 ]
 ```
 
-The QA command should check expected output (for example, each frame’s state hash) and exit nonzero on divergence. A benchmark prints one finite nonnegative JSON number in milliseconds for a fixed workload. The checker runs it five times, retains every sample, and compares medians. An optional `maxMs` budget, a bad measurement, or a failed scenario fails the check. The two-minute timeout applies per invocation. A lower CRAP score measures complexity and test coverage. Correctness and speed require their own evidence.
+The QA command should check expected output (for example, each frame’s state hash) and exit nonzero on divergence. A benchmark prints one finite nonnegative JSON number in milliseconds for a fixed workload. The checker runs it five times, retains every sample, and compares medians. An optional `maxMs` budget, a bad measurement, or a failed scenario fails the check. The two-minute timeout applies per invocation. A lower change risk score measures complexity and test coverage. Correctness and speed require their own evidence.
 
 Run the project checker before and after the change. Increment the workload version when the scenario, fixture, benchmark implementation or measurement conditions change. Matching requires the same definition, machine and Node version. Timing differences need reproduction under comparable load. The report shows the latest two attempts and labels missing or incompatible evidence. The agent can use `record_project_learning` to preserve a specific pair, explain a finding, and propose a follow-up. Applied policy changes and their reasons appear separately in the standard report. A proposal becomes enforceable when a rule is enabled or a regression check is implemented.
 
 ## Share settings and findings with a team
 
-In **Project settings → Team manifest**, save your settings, then choose **Generate team manifest**. Review and commit `.crap-team.json` at the project root. Teammates who pull it use its settings automatically, including rules, thresholds, packs and directory omissions. Custom grammar packs and native linter binaries must already be available on each machine. Share the project’s `.crap.json` and workload scripts alongside it to reproduce checks.
+In **Project settings → Team manifest**, save your settings, then choose **Generate team manifest**. Review and commit `.codeworthy-team.json` at the project root. Teammates who pull it use its settings automatically, including rules, thresholds, packs and directory omissions. Custom grammar packs and native linter binaries must already be available on each machine. Share the project’s `.codeworthy.json` and workload scripts alongside it to reproduce checks.
 
 The versioned manifest stores logged lessons with before/after evidence, policy change history, and a dated snapshot of findings. **Refresh shared findings** updates that snapshot. Later settings edits and logged lessons update the working copy for normal Git review. Raw local check history stays per checkout; a teammate sees shared evidence in the report even before their first local run. Resolve manifest conflicts in Git as for other project settings.
 
@@ -201,19 +203,19 @@ To add Python, Go or Rust, select its **Language pack** and save. Each of these 
 
 Enable native linters separately. Their executables and any needed project dependencies must already be installed. An unavailable executable is reported as a failed check. Parsers provide structural metrics immediately. To produce numeric scores, the designated suite must emit a supported line-level coverage format for the target source. Convert native formats such as Go coverprofiles to LCOV in the designated command if needed.
 
-The [pack catalog](languages/) lives in this repository. Each manifest declares its extensions, function and scope node types, decision and nesting nodes, grammar location, byte length, SHA-256 and optional linter command. To add a pack outside this repo, copy a manifest such as [Python](languages/python.json) into `~/.local/share/crap-mcp/languages/`, give it a unique ID and extensions, and set `core: false`. Supply a compatible Tree-sitter WASM file by local path relative to the manifest or pinned HTTPS URL. Obtain the digest with `shasum -a 256 FILE` and size with `wc -c < FILE`. Reload **Project settings**. The new pack and its declared native linter appear immediately, including when its parser is disabled. Use trusted manifests, since their optional linter commands execute during CLI checks. Run `npm run prove:packs` for the end-to-end download, activation, scan and deactivation experiment. It uses disposable checkouts and a fresh cache.
+The [pack catalog](languages/) lives in this repository. Each manifest declares its extensions, function and scope node types, decision and nesting nodes, grammar location, byte length, SHA-256 and optional linter command. To add a pack outside this repo, copy a manifest such as [Python](languages/python.json) into `~/.local/share/codeworthy/languages/`, give it a unique ID and extensions, and set `core: false`. Supply a compatible Tree-sitter WASM file by local path relative to the manifest or pinned HTTPS URL. Obtain the digest with `shasum -a 256 FILE` and size with `wc -c < FILE`. Reload **Project settings**. The new pack and its declared native linter appear immediately, including when its parser is disabled. Use trusted manifests, since their optional linter commands execute during CLI checks. Run `npm run prove:packs` for the end-to-end download, activation, scan and deactivation experiment. It uses disposable checkouts and a fresh cache.
 
 The machine tools `get_project_settings({project})` and `set_project_language({project, language, enabled, revision, linter?})` use the same settings as the browser. Use the revision from the read, then take a fresh baseline after changing the language set. Changing a project's languages changes the population being assessed.
 
 ## Export a single-project offline report
 
-After running the suite, run `npm run dashboard` and open **.crap-local/dashboard.html** in a browser. The file works offline. Search functions by name or path, filter for hotspots or missing evidence, and expand a function for its uncovered lines and findings. The report includes the suite and snapshot, skipped files, and the diff against HEAD. For another checkout, use `npm run dashboard -- /absolute/path/to/repo`; set `CRAP_BASE` to compare with a different revision. Each successful CI run attaches this repo’s HTML report as the **repository-health** artifact. A generated report is a snapshot: rerun the command after code or coverage changes.
+After running the suite, run `npm run dashboard` and open **.codeworthy-local/dashboard.html** in a browser. The file works offline. Search functions by name or path, filter for hotspots or missing evidence, and expand a function for its uncovered lines and findings. The report includes the suite and snapshot, skipped files, and the diff against HEAD. For another checkout, use `npm run dashboard -- /absolute/path/to/repo`; set `CODEWORTHY_BASE` to compare with a different revision. Each successful CI run attaches this repo’s HTML report as the **repository-health** artifact. A generated report is a snapshot: rerun the command after code or coverage changes.
 
 ## Reading a finding
 
 Open a finding in the dashboard to see its file and line range, numbered source excerpt, the observation that triggered the rule, its possible impact, its effect on the score, a suggested change, and a way to verify the change. The session breakdown shows the four scoring inputs for each changed function. Accessibility separates failed, pending and passed checks. Color evidence lists each measured ratio and simulation verdict, including user-configured palette entries.
 
-Chat reviews show each configured native command and its result, labeled with the suite and run time, even when coverage is unconfigured or rejected. These are scoped command results, not whole-application test claims. Coverage and session health remain unmeasured/unrated until the designated coverage evidence supports them. New check results bind to the suite, check policy, and all Git-visible file contents (including unsupported source such as Terraform); generated team evidence is excluded. Ignored files and external state are outside this local binding. Source or policy changes require a fresh check. Interrupted or input-changing attempts stay in history without a current card binding. Legacy attempts require their original matching coverage snapshot; they are not backfilled.
+Chat reviews show each configured native command and its result, labeled with the suite and run time, even when coverage is unconfigured or rejected. These are scoped command results, not whole-application test claims. Coverage and Codeworthy Score remain unmeasured/unrated until the designated coverage evidence supports them. New check results bind to the suite, check policy, and all Git-visible file contents (including unsupported source such as Terraform); generated team evidence is excluded. Ignored files and external state are outside this local binding. Source or policy changes require a fresh check. Interrupted or input-changing attempts stay in history without a current card binding. Legacy attempts require their original matching coverage snapshot; they are not backfilled.
 
 Chat reviews return a **Detailed report** path alongside the summary. This standalone HTML file includes the evidence used for that score. For a past run, open **Project settings → Recent checks → Open findings for this check**. A resolved finding shows its baseline location and excerpt. Older snapshots can have line references and aggregate counts only. Excerpts contain local application source and are included in an exported HTML report.
 
@@ -221,7 +223,7 @@ For example, ordinary red text (`#f00`) on black (`#000`) measures 5.252:1 again
 
 ## Application security
 
-Use `$crap-security-review` for a separate application security assessment. In Settings → Application security select the checks for this checkout. Project checks record a separate security score and evidence counts. An optional minimum score makes a low score fail and an unrated scan incomplete. Leave it blank for report-only mode. The **Source security** dashboard section and the security chat card use the same findings, independent of coverage and CRAP.
+Use `$codeworthy-security-review` for a separate application security assessment. In Settings → Application security select the checks for this checkout. Project checks record a separate security score and evidence counts. An optional minimum score makes a low score fail and an unrated scan incomplete. Leave it blank for report-only mode. The **Source security** dashboard section and the security chat card use the same findings, independent of coverage and change risk.
 
 AppSec v1 is a local source-review rubric. It starts at 100 and deducts **25 per high** and **10 per medium** occurrence (floor 0). A direct eval and a weak hash, for example, score 65/100. Compare the same checkout under the same policy; counts and locations remain available even at zero. The [OWASP Top 10:2025](https://owasp.org/Top10/2025/) supplies categories, not these weights or an application grade.
 
@@ -239,7 +241,7 @@ Use `scan_application_security` before editing. Pass its **security** snapshot t
 
 ## Accessibility and color vision
 
-Use `$crap-accessibility-review` to capture a baseline and review a patch. The dashboard, offline report and chat card show two local scores. Settings → Accessibility controls the rules, optional minimum scores and named palette pairs. Leaving a minimum blank records that result for reporting. When a minimum is set, a measured score below it fails the check. An unrated result or pending reviews for a score that otherwise meets its minimum leave the check incomplete.
+Use `$codeworthy-accessibility-review` to capture a baseline and review a patch. The dashboard, offline report and chat card show two local scores. Settings → Accessibility controls the rules, optional minimum scores and named palette pairs. Leaving a minimum blank records that result for reporting. When a minimum is set, a measured score below it fails the check. An unrated result or pending reviews for a score that otherwise meets its minimum leave the check incomplete.
 
 | Score | Calculation | Evidence |
 | --- | --- | --- |
@@ -254,19 +256,19 @@ The colorblind score applies the Machado, Oliveira and Fernandes severity-1.0 ma
 
 Use `scan_application_accessibility` before editing and pass its accessibility snapshot to `review_application_accessibility`. A Git `base` uses the current settings for both revisions. Capture a snapshot to preserve a dirty worktree or earlier palette. Pin `current` when paging a review. Pending outcomes for the same file and rule prevent confirmation of a changed finding. Request `format:"markdown"` on either tool for the card. Use `accessibilitySnapshot=<starting-id>` on the machine dashboard or `ACCESSIBILITY_SNAPSHOT=<starting-id> npm run dashboard` for the offline report.
 
-## See the CRAP session review in chat
+## See the Codeworthy session review in chat
 
-Before editing, keep the worktree snapshot ID from `scan_repository_hotspots`. At completion the project instructions and development-review skill ask the agent to call `review_changes` with `{"snapshot":"<start-id>","format":"markdown"}` and relay the result in the current conversation. The MCP server returns tool results to its caller; it does not send unsolicited messages into a chat. From the shell, `npm run summary -- --markdown --snapshot <start-id>` prints the same Markdown. Use `--base <revision>` for a commit comparison. Pass `CRAP_SNAPSHOT=<start-id> npm run dashboard` to display that same session in the dashboard. Without a starting snapshot or revision override, a clean comparison with HEAD has no work to rate.
+Before editing, keep the worktree snapshot ID from `scan_repository_hotspots`. At completion the project instructions and development-review skill ask the agent to call `review_changes` with `{"snapshot":"<start-id>","format":"markdown"}` and relay the result in the current conversation. The MCP server returns tool results to its caller; it does not send unsolicited messages into a chat. From the shell, `npm run summary -- --markdown --snapshot <start-id>` prints the same Markdown. Use `--base <revision>` for a commit comparison. Pass `CODEWORTHY_SNAPSHOT=<start-id> npm run dashboard` to display that same session in the dashboard. Without a starting snapshot or revision override, a clean comparison with HEAD has no work to rate.
 
 The default skill reply is Markdown text. For the HTTP-status example, the main results read:
 
-## 🔵 10.0/10 · Session health
+## 🔵 10.0/10 · Codeworthy Score
 
 | Functions scored | Test suite | QA replays | Benchmarks |
 | ---: | :--- | :--- | :--- |
 | **1/1** | ✅ Passed | Unmeasured | Unmeasured |
 
-### Function CRAP
+### Change Risk
 
 | Function | Before | After | Change |
 | :--- | ---: | ---: | ---: |
@@ -276,9 +278,9 @@ Return the score heading and tables directly in the assistant reply outside a co
 
 Claude Code documents Markdown in its [terminal](https://code.claude.com/docs/en/troubleshooting#large-tables-are-cut-off-in-the-terminal). OpenCode's [assistant renderer](https://github.com/anomalyco/opencode/blob/v1.14.25/packages/opencode/src/cli/cmd/tui/routes/session/index.tsx) uses its [terminal theme](https://opencode.ai/docs/themes/). Codex also renders [Markdown in its terminal](https://github.com/openai/codex/blob/main/codex-rs/tui/src/markdown_render.rs), and VS Code chat supports [Markdown responses](https://code.visualstudio.com/api/extension-guides/ai/chat). The card uses Markdown headings, short table headers, numeric columns and links. Terminal themes control the colors.
 
-**Session health (/10, higher is better)** grades the final state of assessed functions affected by source or comparable score changes. Each function gets 2.5 points for CRAP ≤ 30, 2.5 for complexity < 10, 2.5 for nesting < 4, and up to 2.5 proportional to measured line coverage. Functions have equal weight. The displayed score truncates to one decimal. Missing evidence yields a provisional range when some functions are scored; entirely unscored, incomplete, unchanged or deletion-only reviews get no numeric grade. Removed functions are counted separately. This is a local review rubric, not CodeScene's proprietary Code Health score or a correctness guarantee.
+**Codeworthy Score (/10, higher is better)** grades the final state of assessed functions affected by source or comparable score changes. Each function gets 2.5 points for change risk ≤ 30, 2.5 for complexity < 10, 2.5 for nesting < 4, and up to 2.5 proportional to measured line coverage. Functions have equal weight. The displayed score truncates to one decimal. Missing evidence yields a provisional range when some functions are scored; entirely unscored, incomplete, unchanged or deletion-only reviews get no numeric grade. Removed functions are counted separately. This is a local review rubric, not CodeScene's proprietary Code Health score or a correctness guarantee.
 
-**Raw CRAP (lower is better)** stays available per function. The dashboard shows repository-wide median and maximum measured CRAP, plus example before/after scores for the patch. The chat returns up to three examples ranked by absolute comparable change, then current risk. Run the designated suite to refresh evidence and report test results separately.
+**Change Risk (lower is better)** stays available per function. The dashboard shows repository-wide median and maximum measured change risk, plus example before/after scores for the patch. The chat returns up to three examples ranked by absolute comparable change, then current risk. Run the designated suite to refresh evidence and report test results separately.
 
 ## Reproduce the end-to-end proof
 
@@ -291,22 +293,22 @@ The machine install above is the usual Codex setup. For a host that only support
 ```json
 {
   "mcpServers": {
-    "crap_score": {
+    "codeworthy": {
       "command": "node",
-      "args": ["/absolute/path/to/crap-mcp/dist/server.js", "/absolute/path/to/target"]
+      "args": ["/absolute/path/to/codeworthy/dist/server.js", "/absolute/path/to/target"]
     }
   }
 }
 ```
 
-For Codex use the equivalent `[mcp_servers.crap_score]` table in the target's `.codex/config.toml` ([OpenAI MCP documentation](https://developers.openai.com/codex/mcp)). Copy the skill directories into that project's `.agents/skills/` or the chosen agent's skills directory. For a smoke test here, inspect `src/crap-score.ts`, symbol `score`, then call `review_changes` with `{"base":"HEAD"}`. A clean checkout should have no affected functions.
+For Codex use the equivalent `[mcp_servers.codeworthy]` table in the target's `.codex/config.toml` ([OpenAI MCP documentation](https://developers.openai.com/codex/mcp)). Copy the skill directories into that project's `.agents/skills/` or the chosen agent's skills directory. For a smoke test here, inspect `src/change-risk.ts`, symbol `score`, then call `review_changes` with `{"base":"HEAD"}`. A clean checkout should have no affected functions.
 
 For the machine service, add the `project` ID returned by `register_project` to each example. The stdio server already has its target checkout.
 
 | Tool | Example arguments | Result |
 | --- | --- | --- |
-| `analyze_function_health` | `{"file":"src/crap-score.ts","symbol":"score"}` | Qualified symbol and line range, complexity, nesting, measured/uncovered lines, score, findings and checks. Use a one-based `line` instead of a name to select the innermost function. |
-| `scan_repository_hotspots` | `{"rule":"crap","priority":"churn","limit":10}` | Ranked items, scan progress, skips, snapshot and pagination. Filter by path prefix, rule or coverage (including `unscored`). Order by score, critical paths or file commits over 90 days. |
+| `analyze_function_health` | `{"file":"src/change-risk.ts","symbol":"score"}` | Qualified symbol and line range, complexity, nesting, measured/uncovered lines, score, findings and checks. Use a one-based `line` instead of a name to select the innermost function. |
+| `scan_repository_hotspots` | `{"rule":"change-risk","priority":"churn","limit":10}` | Ranked items, scan progress, skips, snapshot and pagination. Filter by path prefix, rule or coverage (including `unscored`). Order by score, critical paths or file commits over 90 days. |
 | `get_repository_report` | `{"limit":100}` | All assessed functions, including acceptable and unscored ones. Pass the first snapshot ID on subsequent pages. The reporting dashboard uses this tool. |
 | `scan_application_security` | `{"limit":20}` | Independent security score, enabled rule catalog, findings and skipped files. Save the security snapshot for a comparison. |
 | `review_application_security` | `{"snapshot":"<security snapshot>","format":"markdown"}` | Before/after security score, evidence counts, a Markdown card and an HTML finding report. Use data format for finding changes. |
@@ -321,7 +323,7 @@ Capture a worktree snapshot before editing if uncommitted changes exist. A revie
 
 For separate relay, native or other language suites, configure [`additionalSuites`](docs/multi-suite-coverage.md). The original primary command remains required. The recorder runs every configured suite on one unchanged committed checkout, retains individual provenance, and publishes combined coverage only when all pass. Already completed native reports cannot be retroactively attested.
 
-In the target root create `.crap.json`. For example, for a Jest project:
+In the target root create `.codeworthy.json`. For example, for a Jest project:
 
 ```json
 {
@@ -336,7 +338,7 @@ In the target root create `.crap.json`. For example, for a Jest project:
 Run the recorder **from the target root**, wrapping the suite that creates the report:
 
 ```sh
-node /absolute/path/to/crap-mcp/dist/record.js coverage/lcov.info -- npm run test:coverage
+node /absolute/path/to/codeworthy/dist/record.js coverage/lcov.info -- npm run test:coverage
 ```
 
 The command and arguments must match configuration exactly. Keep generated reports and build outputs gitignored. Restart the server after changing configuration. MCP requests never run tests. A CI job, file watcher or developer runs the recorder separately.
@@ -347,7 +349,7 @@ A passing run must produce a new report and the same source fingerprint before a
 
 ## What the numbers mean
 
-CRAP stands for **Change Risk Anti-Patterns**. It estimates how risky a function is to change from its complexity and measured coverage. [Background from the metric’s co-creator](https://testing.googleblog.com/2011/02/this-code-is-crap.html)
+Codeworthy labels the **Change Risk Anti-Patterns (CRAP)** metric **Change Risk**. It estimates how risky a function is to change from its complexity and measured coverage. [Background from the metric’s co-creator](https://testing.googleblog.com/2011/02/this-code-is-crap.html)
 
 `CRAP = complexity² × (1 − covered / executable)³ + complexity`. Up to 30 is acceptable, above 30 through 60 is high, above 60 is critical. A function with complexity 16 and 12/24 lines covered scores 48. The server keeps the raw fraction for classification. Missing, stale, differently designated or insufficient evidence produces a null score.
 
@@ -362,18 +364,18 @@ Working receipts and last scans are stored in the worktree Git directory. Immuta
 Scanning alone never creates tickets. To opt in, install and authenticate the GitHub CLI, scan a clean integration checkout, then explicitly publish one selected finding:
 
 ```sh
-node /absolute/path/to/crap-mcp/dist/issue-cli.js publish OWNER/REPO FINDING_ID
+node /absolute/path/to/codeworthy/dist/issue-cli.js publish OWNER/REPO FINDING_ID
 ```
 
 The local SQLite link records the GitHub project, issue number and stable finding ID. Re-publishing updates the same managed issue. The finding marker makes interrupted creation recoverable. Future clean integration scans reconcile already-linked issues in the background. Only a complete descendant baseline can close them; an unavailable score keeps a scored issue open. Use plain PR references like `#17` to avoid GitHub auto-close. To retry after going offline, run the same CLI with `sync`. GitHub.com is the supported provider. The test suite exercises issue creation, deduplication and closure against an in-process provider; it never contacts a real tracker.
 
 ## Repository lint policy
 
-The generic [anti-slop](tools/oxlint/anti-slop/UPSTREAM.md) rules and Oxlint's native accumulating-spread check run as errors on owned code, with the safety-comment rule replaced by CRAP's stricter assertion and comment checks. The upstream plugin, its notices and its embedded Stylistic license remain vendored and unchanged. CRAP's rules live separately in `tools/oxlint/crap/` and are exercised through the real Oxlint runner by `test/comment-policy.test.ts`. `npm run lint` is a separate gate from the metric backlog: a style violation does not alter cyclomatic complexity or the CRAP formula. The self-scan covers production TypeScript; tests and tools are excluded from the production backlog and its coverage score.
+The generic [anti-slop](tools/oxlint/anti-slop/UPSTREAM.md) rules and Oxlint's native accumulating-spread check run as errors on owned code, with the safety-comment rule replaced by Codeworthy's stricter assertion and comment checks. The upstream plugin, its notices and its embedded Stylistic license remain vendored and unchanged. Codeworthy's rules live separately in `tools/oxlint/codeworthy/` and are exercised through the real Oxlint runner by `test/comment-policy.test.ts`. `npm run lint` is a separate gate from the metric backlog: a style violation does not alter cyclomatic complexity or the CRAP formula. The self-scan covers production TypeScript; tests and tools are excluded from the production backlog and its coverage score.
 
 ### Actionable code patterns
 
-Generate a dashboard with `npm run dashboard -- /absolute/path/to/checkout`. With the macOS machine install, use `node ~/.local/share/crap-mcp/current/scripts/dashboard.mjs /absolute/path/to/checkout`. This collects fresh language checks and replaces that checkout’s recorded dashboard. Keep the original suite configuration and coverage receipt in place if you also want comparable CRAP scores.
+Generate a dashboard with `npm run dashboard -- /absolute/path/to/checkout`. With the macOS machine install, use `node ~/.local/share/codeworthy/current/scripts/dashboard.mjs /absolute/path/to/checkout`. This collects fresh language checks and replaces that checkout’s recorded dashboard. Keep the original suite configuration and coverage receipt in place if you also want comparable change risk scores.
 
 **Code patterns** shows individual diagnostics with the rule, file and line, source excerpt, and a suggested next step. Search by rule, file, or function. The function explorer can filter to functions with patterns, including unscored ones. Ambiguous matches and findings outside functions remain in the list. Readable-spacing violations are counted separately. Existing reports without these diagnostics must be regenerated.
 
@@ -381,6 +383,6 @@ The scan runs the project’s configured Oxlint rules and two additional TypeScr
 
 ### Repeatable operational dogfood
 
-An [optional operational CI gate](docs/operational-ci.md) can enforce committed workload budgets and reject incomplete or mismatched evidence. Run it manually in GitHub Actions, or opt in to automatic runs with `CRAP_OPERATIONAL_CI=true`. It retains scoped decisions and raw artifacts without converting missing guarantees into passing scores.
+An [optional operational CI gate](docs/operational-ci.md) can enforce committed workload budgets and reject incomplete or mismatched evidence. Run it manually in GitHub Actions, or opt in to automatic runs with `CODEWORTHY_OPERATIONAL_CI=true`. It retains scoped decisions and raw artifacts without converting missing guarantees into passing scores.
 
 Use the [local MCP workload collector](docs/operational-dogfood.md) to measure report latency, observe memory and throughput, and verify recovery after restarting its own disposable server. It retains real before/after artifacts and produces dashboard and in-chat comparisons. `npm run operational:dogfood -- init` configures its project policy; collection is an explicit command and never runs when requesting a score. Scalability and untested guarantees remain unmeasured.

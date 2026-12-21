@@ -22,7 +22,7 @@ import { recentRuns } from "../src/check-history.ts";
 import { loadLanguages, adapter, verifyGrammar } from "../src/languages.ts";
 
 test("project checks retain real lint, suite and threshold failures for later comparisons", async (t) => {
-  const root = mkdtempSync(join(tmpdir(), "crap-outcomes-"));
+  const root = mkdtempSync(join(tmpdir(), "codeworthy-outcomes-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   git(root, "init", "-b", "main");
   const file = join(root, "unit.ts");
@@ -44,7 +44,7 @@ test("project checks retain real lint, suite and threshold failures for later co
     checks: [[process.execPath, "-e", "process.exit(0)"]],
   };
 
-  writeFileSync(join(root, ".crap.json"), JSON.stringify(config));
+  writeFileSync(join(root, ".codeworthy.json"), JSON.stringify(config));
   const repo = repository(root);
   const first = qualityPolicy(repo);
 
@@ -89,7 +89,7 @@ test("project checks retain real lint, suite and threshold failures for later co
   assert.equal(attempt.outcome, "failed");
   writeFileSync(file, "export function work(x: number) {\n  return x;\n}\n");
   command[2] = command[2].replace("DA:3,0", "DA:3,1");
-  writeFileSync(join(root, ".crap.json"), JSON.stringify(config));
+  writeFileSync(join(root, ".codeworthy.json"), JSON.stringify(config));
 
   const success = await projectCheck(
     repository(root),
@@ -113,7 +113,7 @@ test("project checks retain real lint, suite and threshold failures for later co
   assert.equal(insecure.security?.score, 75);
   assert.equal(insecure.outcome, "failed");
   config.command = [process.execPath, "-e", "process.exit(3)"];
-  writeFileSync(join(root, ".crap.json"), JSON.stringify(config));
+  writeFileSync(join(root, ".codeworthy.json"), JSON.stringify(config));
   const failed = await projectCheck(repository(root), "test failure");
   assert.equal(failed.tests, "failed");
   assert.equal(failed.metrics, null);
@@ -142,7 +142,7 @@ test("project checks retain real lint, suite and threshold failures for later co
 });
 
 test("local catalog entries use a verified grammar and reject mismatched bytes", (t) => {
-  const dir = mkdtempSync(join(tmpdir(), "crap-language-"));
+  const dir = mkdtempSync(join(tmpdir(), "codeworthy-language-"));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const py = adapter("python");
   assert.equal(py.core, false);
@@ -174,7 +174,7 @@ test("local catalog entries use a verified grammar and reject mismatched bytes",
 });
 
 test("the installed current symlink executes the checker and records an unconfigured run", (t) => {
-  const root = mkdtempSync(join(tmpdir(), "crap-installed-cli-"));
+  const root = mkdtempSync(join(tmpdir(), "codeworthy-installed-cli-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   git(root, "init", "-b", "main");
   symlinkSync(

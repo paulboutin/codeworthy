@@ -25,7 +25,7 @@ const config = parse(source, errors, { allowTrailingComma: true });
 if (errors.length || !config || Array.isArray(config))
   throw Error("Invalid OpenCode configuration: " + file);
 
-const current = config.mcp?.crap_score;
+const current = config.mcp?.codeworthy ?? config.mcp?.crap_score;
 
 if (current) {
   if (
@@ -33,11 +33,13 @@ if (current) {
     current.url !== url ||
     current.enabled === false
   )
-    throw Error("Existing OpenCode crap_score entry differs in " + file);
-} else if (mode !== "--check") {
+    throw Error("Existing OpenCode server entry differs in " + file);
+
+  if (mode === "--probe") console.log("connected");
+} else if (mode === "connect") {
   const edits = modify(
     source,
-    ["mcp", "crap_score"],
+    ["mcp", "codeworthy"],
     { type: "remote", url, enabled: true },
     { formattingOptions: { insertSpaces: true, tabSize: 2 } },
   );

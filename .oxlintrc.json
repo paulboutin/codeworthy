@@ -21,8 +21,8 @@
       "specifier": "./tools/oxlint/anti-slop/index.ts"
     },
     {
-      "name": "crap",
-      "specifier": "./tools/oxlint/crap/index.ts"
+      "name": "codeworthy",
+      "specifier": "./tools/oxlint/codeworthy/index.ts"
     }
   ],
   "rules": {
@@ -44,7 +44,7 @@
     "anti-slop/no-unsafe-dictionary-type": "error",
     "anti-slop/no-widen-then-assert": "error",
     "anti-slop/require-readable-spacing": "error",
-    "crap/no-comments": "error",
-    "crap/no-unchecked-type-assertion": "error"
+    "codeworthy/no-comments": "error",
+    "codeworthy/no-unchecked-type-assertion": "error"
   }
 }

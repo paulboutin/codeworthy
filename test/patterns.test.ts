@@ -24,7 +24,7 @@ import { codeReport } from "../src/code-report.ts";
 import { renderReport } from "../src/report-view.ts";
 
 test("language findings survive absent coverage and file-level matches, and the recorded data stays pinned", async (t) => {
-  const root = mkdtempSync(join(tmpdir(), "crap-patterns-test-"));
+  const root = mkdtempSync(join(tmpdir(), "codeworthy-patterns-test-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   git(root, "init", "-b", "main");
   mkdirSync(join(root, "relay"));
@@ -115,7 +115,7 @@ test("language findings survive absent coverage and file-level matches, and the 
 });
 
 test("SwiftLint error-severity findings are retained, tool failures stay unavailable", (t) => {
-  const root = mkdtempSync(join(tmpdir(), "crap-swift-json-"));
+  const root = mkdtempSync(join(tmpdir(), "codeworthy-swift-json-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   git(root, "init", "-b", "main");
   writeFileSync(join(root, "a.swift"), "let n = try! parse()");

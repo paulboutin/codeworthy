@@ -264,7 +264,7 @@ test("score explanations separate measured contributions, coverage targets and s
   assert.match(explanation, /5 of 10 measured lines/);
   assert.match(
     explanation,
-    /32 points above the complexity of 16, bringing CRAP to 48/,
+    /32 points above the complexity of 16, bringing change risk to 48/,
   );
   assert.match(explanation, /2 more measured lines \(7\/10\)/);
   const entries = findings(measured);
@@ -278,11 +278,11 @@ test("score explanations separate measured contributions, coverage targets and s
   );
   assert.match(
     functionExplanation(sample(31, 5, 10)).scoring,
-    /full measured coverage, CRAP would be 31/,
+    /full measured coverage, change risk would be 31/,
   );
   assert.match(
     functionExplanation(sample(31, 10, 10)).scoring,
-    /entire CRAP score of 31/,
+    /entire change risk score of 31/,
   );
   assert.match(
     functionExplanation(sample(30, 9, 10)).scoring,
@@ -290,7 +290,7 @@ test("score explanations separate measured contributions, coverage targets and s
   );
   assert.match(
     functionExplanation(sample(5, 0, 5)).scoring,
-    /25 points above the complexity of 5, bringing CRAP to 30\.$/,
+    /25 points above the complexity of 5, bringing change risk to 30\.$/,
   );
   const near = sample(30, 999, 1000);
   assert.match(

@@ -17,7 +17,7 @@ test("security policy, scope, score floor and unavailable evidence stay explicit
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   git(dir, "init");
   writeFileSync(
-    join(dir, ".crap.json"),
+    join(dir, ".codeworthy.json"),
     JSON.stringify({ exclude: ["ignored/"] }),
   );
   const repo = repository(dir);

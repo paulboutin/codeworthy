@@ -3,7 +3,7 @@
 Use this skill to inspect an existing checkout or compare a change against an application security baseline.
 
 ```text
-Use $crap-security-review to scan this checkout. Show which OWASP rules
+Use $codeworthy-security-review to scan this checkout. Show which OWASP rules
 matched, the affected lines, and what I should trace to verify each risk.
 ```
 

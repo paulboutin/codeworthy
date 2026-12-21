@@ -1,16 +1,16 @@
-# Function CRAP
+# Change Risk
 
-Change Risk Anti-Patterns (CRAP) combines the number of independent paths through a function with the fraction of its measured lines exercised by the designated test suite. **Lower is better.** A dashboard value of `94.51 / 30` means 94.51 against a review threshold of 30.
+Codeworthy uses the Change Risk Anti-Patterns (CRAP) formula. It combines the number of independent paths through a function with the fraction of its measured lines exercised by the designated test suite. **Lower is better.** A dashboard value of `94.51 / 30` means 94.51 against a review threshold of 30.
 
 ```text
 CRAP = complexity² × (1 − coverage fraction)³ + complexity
 ```
 
-Up to 30 is acceptable, above 30 through 60 is high, and above 60 is critical. Complexity of 10 or more and nesting depth of 4 or more also produce independent structural findings. When comparable coverage is missing, the function’s numeric CRAP is unavailable.
+Up to 30 is acceptable, above 30 through 60 is high, and above 60 is critical. Complexity of 10 or more and nesting depth of 4 or more also produce independent structural findings. When comparable coverage is missing, the function’s numeric change risk score is unavailable.
 
 ## A measured example
 
-| Change to the HTTP-status fixture | Complexity | Covered lines | CRAP |
+| Change to the HTTP-status fixture | Complexity | Covered lines | Change Risk |
 | --- | ---: | ---: | ---: |
 | Test one supported status | 11 | 5/43 | 94.51 |
 | Test every status and the fallback | 11 | 43/43 | 11.00 |

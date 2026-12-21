@@ -143,7 +143,7 @@ export function sessionSummary(result: Review) {
     functions,
     changes,
     chat: [
-      "Session health: " + score,
+      "Codeworthy Score: " + score,
       t.measured +
         "/" +
         t.total +
@@ -154,7 +154,7 @@ export function sessionSummary(result: Review) {
         " files unassessed.",
       "Finding changes: " + changes + ".",
       ...examples.map(
-        (line) => "CRAP (lower is better, high above 30) · " + line,
+        (line) => "Change Risk (lower is better, high above 30) · " + line,
       ),
     ].join("\n"),
   };

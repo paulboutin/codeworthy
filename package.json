@@ -1,14 +1,17 @@
 {
-  "name": "crap-score-mcp",
+  "name": "codeworthy",
   "version": "0.1.0",
   "private": true,
   "license": "MIT",
-  "description": "Local function risk, coverage evidence and change review for TypeScript and Swift",
+  "description": "Local code review, test coverage, security, accessibility and operational health reports for coding agents",
   "type": "module",
   "engines": {
     "node": ">=24.12.0"
   },
   "bin": {
+    "codeworthy": "./dist/server.js",
+    "codeworthy-coverage": "./dist/record.js",
+    "codeworthy-issues": "./dist/issue-cli.js",
     "crap-mcp": "./dist/server.js",
     "crap-coverage": "./dist/record.js",
     "crap-issues": "./dist/issue-cli.js"
@@ -40,7 +43,7 @@
     "jsonc-parser": "3.3.1",
     "oxlint": "1.92.0",
     "oxlint-tsgolint": "7.0.2006",
-    "parse5": "7.3.0",
+    "parse5": "8.1.1",
     "web-tree-sitter": "0.27.2",
     "zod": "4.6.7"
   },
@@ -50,5 +53,10 @@
     "@types/node": "24.19.2",
     "prettier": "3.9.10",
     "typescript": "6.0.3"
+  },
+  "overrides": {
+    "@types/jsdom": {
+      "parse5": "$parse5"
+    }
   }
 }

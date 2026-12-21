@@ -1,9 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
-health="http://127.0.0.1:${CRAP_PORT:-47731}/health"
-healthy() { [[ $(curl -fsS --max-time 2 "$health" 2>/dev/null || true) == crap-score-mcp ]]; }
+health="http://127.0.0.1:${CODEWORTHY_PORT:-${CRAP_PORT:-47731}}/health"
+healthy() { [[ $(curl -fsS --max-time 2 "$health" 2>/dev/null || true) == codeworthy ]]; }
 if [[ ${1:-} != --restart ]] && healthy; then exit 0; fi
-label=com.crap-score.machine
+label=com.codeworthy.machine
+if [[ ! -e "$HOME/Library/LaunchAgents/$label.plist" && -f "$HOME/Library/LaunchAgents/com.crap-score.machine.plist" ]]; then
+  label=com.crap-score.machine
+fi
 domain="gui/$(id -u)"
 plist="$HOME/Library/LaunchAgents/$label.plist"
 if [[ $(uname -s) != Darwin || ! -f "$plist" ]]; then
@@ -22,5 +25,5 @@ else
   launchctl kickstart "$domain/$label"
 fi
 for ((i=0;i<60;i++)); do if healthy; then exit 0; fi; sleep .25; done
-echo "Service did not become healthy. See ~/.local/share/crap-mcp/service.log" >&2
+echo "Service did not become healthy. See ~/.local/share/codeworthy/service.log" >&2
 exit 1

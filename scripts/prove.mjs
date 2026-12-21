@@ -13,7 +13,7 @@ import { fileURLToPath } from "node:url";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
 
-const root = mkdtempSync(join(tmpdir(), "crap-proof-"));
+const root = mkdtempSync(join(tmpdir(), "codeworthy-proof-"));
 const report = "lcov.info";
 
 const command = [
@@ -105,7 +105,7 @@ async function stale(stage) {
 try {
   execFileSync("git", ["init", "-q", "-b", "main"], { cwd: root });
   writeFileSync(
-    join(root, ".crap.json"),
+    join(root, ".codeworthy.json"),
     JSON.stringify({ suite: "http-status", command }),
   );
   writeFileSync(join(root, ".gitignore"), report + "\n");
@@ -124,7 +124,7 @@ try {
   const before = await inspect();
   checkMeasurement("one tested status", before, 11);
   assert.ok(before.score > 30);
-  const initial = await call("scan_repository_hotspots", { rule: "crap" });
+  const initial = await call("scan_repository_hotspots", { rule: "change-risk" });
   assert.equal(initial.total, 1);
   assert.equal(initial.items[0].symbol, before.symbol);
 
@@ -141,7 +141,7 @@ try {
   const reviewed = await call("review_changes", { snapshot, findingId });
   assert.equal(reviewed.selected.status, "resolved");
   assert.equal(
-    (await call("scan_repository_hotspots", { rule: "crap" })).total,
+    (await call("scan_repository_hotspots", { rule: "change-risk" })).total,
     0,
   );
   assert.equal(
@@ -177,7 +177,7 @@ try {
   });
 
   assert.ok(!chat.isError);
-  assert.match(chat.content[0].text, /Session health: 10.0\/10/);
+  assert.match(chat.content[0].text, /Codeworthy Score: 10.0\/10/);
   assert.match(chat.content[0].text, /describeStatus: [0-9.]+ → 2.00/);
   console.table(measurements);
   console.log(chat.content[0].text);

@@ -1,6 +1,6 @@
 # Measure this MCP with a real local workload
 
-This is a collector for **CRAP MCP itself**, not a general application load tester.
+This is a collector for **Codeworthy itself**, not a general application load tester.
 It runs a freshly built target checkout against disposable, generated TypeScript
 repositories. It never connects to the installed service or a network endpoint.
 Only a child process created by this collector can be killed by its restart probe.
@@ -22,7 +22,7 @@ The default targets are provisional engineering budgets chosen before collection
 not empirical production standards. This collector requires its exact versioned
 policy so a run cannot quietly change the experiment's thresholds.
 
-Prepare two isolated CRAP MCP checkouts at the commits to compare. Each target
+Prepare two isolated Codeworthy checkouts at the commits to compare. Each target
 must be clean and have its dependencies installed. Collection removes its ignored
 `dist/` output and compiles it again; do not use a checkout serving live traffic.
 Tracked build output is refused. From the reporting checkout, run:
@@ -153,4 +153,4 @@ from the exact integrated source/build.
 Regression tests cover queued latency, all-attempt accounting, bounded timeouts,
 wrong-policy refusal, build identity, actual stdio collection/import, failed
 startup retention, immutable snapshots and pinned-page behavior. Run
-`npm run check` for source CRAP, anti-slop linting, tests and MCP self-review.
+`npm run check` for change risk, anti-slop linting, tests and MCP self-review.

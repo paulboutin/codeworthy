@@ -164,7 +164,7 @@
             </p>
             <p>
               Place the trusted JSON manifest in
-              <code>~/.local/share/crap-mcp/languages/</code>. For a local
+              <code>~/.local/share/codeworthy/languages/</code>. For a local
               grammar, also copy the WASM file to the path named in the
               manifest. Reload this page, select the pack, and save.
             </p>
@@ -184,7 +184,7 @@
               <a href="https://github.com/peripheryapp/periphery" target="_blank" rel="noopener noreferrer">Periphery</a>
               finds unused declarations in Swift projects.
             </p>
-            <p>To run a configured analyzer, add its command to <code>checks</code> in the project’s <code>.crap.json</code>.
+            <p>To run a configured analyzer, add its command to <code>checks</code> in the project’s <code id="project-file">.codeworthy.json</code>.
               For example, with Semgrep installed and a local rule file:</p>
             <pre><code>"checks": [["semgrep", "scan", "--config", "rules/quality.yml", "--metrics=off", "--error", "."]]</code></pre>
             <p>Recent checks shows the command’s exit status. Inspect the analyzer output for individual findings.</p>
@@ -229,7 +229,7 @@
       <section>
         <h2>Team manifest</h2>
         <p>
-          Generate <code>.crap-team.json</code> in this checkout, then review
+          Generate <code id="team-file">.codeworthy-team.json</code> in this checkout, then review
           and commit it. Teammates who pull it use the same settings, logged
           lessons and captured findings. Future settings edits and lessons
           update the file.
@@ -356,6 +356,8 @@
         if (!response.ok) throw Error("Could not load settings.");
         const data = await response.json();
         revision = data.revision;
+        by("project-file").textContent = data.projectFile;
+        by("team-file").textContent = data.teamFile;
         by("share").disabled = false;
         by("share").textContent = data.shared
           ? "Refresh shared findings"
@@ -394,7 +396,7 @@
         }
         by("omitDirectories").value = data.settings.omitDirectories.join("\n");
         by("analysisExclusions").textContent =
-          "Additional analysis exclusions from .crap.json: " +
+          "Additional analysis exclusions from " + data.projectFile + ": " +
           (data.analysisExclusions.join(", ") || "none");
         by("suite").textContent =
           "Designated suite: " + data.suite + " · Report: " + data.report;
@@ -477,10 +479,11 @@
             },
           );
           if (!response.ok) throw Error((await response.json()).error);
-          revision = (await response.json()).revision;
+          const result = await response.json();
+          revision = result.revision;
           by("share").textContent = "Refresh shared findings";
           by("share-status").textContent =
-            "Saved .crap-team.json using the saved settings. Review and commit the file to share it.";
+            "Saved " + result.file + " using the saved settings. Review and commit the file to share it.";
         } catch (error) {
           by("share-status").textContent = String(error);
         } finally {

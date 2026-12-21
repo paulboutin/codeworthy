@@ -17,7 +17,7 @@ if (mode && (!["--base", "--snapshot"].includes(mode) || !value || rest.length))
 const args =
   mode === "--snapshot"
     ? { snapshot: value }
-    : { base: value ?? process.env.CRAP_BASE ?? "HEAD" };
+    : { base: value ?? process.env.CODEWORTHY_BASE ?? process.env.CRAP_BASE ?? "HEAD" };
 
 const client = new Client({ name: "session-summary", version: "1" });
 

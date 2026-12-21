@@ -7,7 +7,7 @@ import {
   renameSync,
 } from "node:fs";
 import { extname, join, resolve } from "node:path";
-import { homedir } from "node:os";
+import { dataDirectory } from "./paths.ts";
 import { fileURLToPath } from "node:url";
 import { z } from "zod";
 import { createHash, randomUUID } from "node:crypto";
@@ -35,8 +35,7 @@ const manifest = z
   })
   .strict();
 
-const dataDir =
-  process.env.CRAP_DATA_DIR ?? join(homedir(), ".local/share/crap-mcp");
+const dataDir = dataDirectory();
 
 export function loadLanguages(directory: string) {
   if (!existsSync(directory)) return [];
@@ -70,7 +69,9 @@ const bundled = loadLanguages(
 
 function readCatalog() {
   const custom = loadLanguages(
-    process.env.CRAP_LANGUAGE_DIR ?? join(dataDir, "languages"),
+    process.env.CODEWORTHY_LANGUAGE_DIR ??
+      process.env.CRAP_LANGUAGE_DIR ??
+      join(dataDir, "languages"),
   );
 
   const languages = [...bundled, ...custom];

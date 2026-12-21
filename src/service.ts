@@ -217,7 +217,7 @@ export function analysisServer(select: (id?: string) => Desk, shared: boolean) {
     "scan_code_patterns",
     {
       description:
-        "Run advisory TypeScript promise and SwiftLint checks, the project's Oxlint rules, and configured file-size/directory checks from .crap.json structure. File-level structure findings are enforced by project-check independently of change risk scores. Page using the returned pattern snapshot.",
+        "Run advisory TypeScript promise and SwiftLint checks, the project's Oxlint rules, and configured file-size/directory checks from .codeworthy.json structure. File-level structure findings are enforced by project-check independently of change risk scores. Page using the returned pattern snapshot.",
       inputSchema: {
         ...scope,
         ...page,

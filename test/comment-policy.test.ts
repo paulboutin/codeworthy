@@ -13,7 +13,7 @@ import { PatternSink } from "../src/pattern-evidence.ts";
 import { qualityPolicy, targets, updatePolicy } from "../src/quality-policy.ts";
 
 function fixture(t: { after: (fn: () => void) => void }) {
-  const root = mkdtempSync(join(tmpdir(), "crap-comment-policy-"));
+  const root = mkdtempSync(join(tmpdir(), "codeworthy-comment-policy-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   git(root, "init", "-b", "main");
   const config = join(root, "lint.json");
@@ -22,16 +22,16 @@ function fixture(t: { after: (fn: () => void) => void }) {
     JSON.stringify({
       jsPlugins: [
         {
-          name: "crap",
+          name: "codeworthy",
           specifier: fileURLToPath(
-            new URL("../tools/oxlint/crap/index.ts", import.meta.url),
+            new URL("../tools/oxlint/codeworthy/index.ts", import.meta.url),
           ),
         },
       ],
       rules: {
-        "crap/no-comments": "error",
-        "crap/no-unchecked-type-assertion": "error",
-        "crap/no-ambient-scheduling": "error",
+        "codeworthy/no-comments": "error",
+        "codeworthy/no-unchecked-type-assertion": "error",
+        "codeworthy/no-ambient-scheduling": "error",
       },
     }),
   );
@@ -43,7 +43,7 @@ function fixture(t: { after: (fn: () => void) => void }) {
       writeFileSync(join(root, name), source);
 
       return oxBatch(repo, config, [name], false).diagnostics.filter((item) =>
-        item.code?.startsWith("crap("),
+        item.code?.startsWith("codeworthy("),
       );
     },
   };
@@ -116,7 +116,7 @@ test("ordinary comments fail while narrow legal and functional directives surviv
       "export const view = <div>{/* explain workaround */}</div>;",
       "entry.tsx",
     )[0].code,
-    "crap(no-comments)",
+    "codeworthy(no-comments)",
   );
 });
 
@@ -129,12 +129,12 @@ test("deleting a justification leaves the prohibited operation failing", (t) => 
 
   const after = run("setTimeout(render, 0);");
   assert.deepEqual(before.map((d) => d.code).sort(), [
-    "crap(no-ambient-scheduling)",
-    "crap(no-comments)",
+    "codeworthy(no-ambient-scheduling)",
+    "codeworthy(no-comments)",
   ]);
   assert.deepEqual(
     after.map((d) => d.code),
-    ["crap(no-ambient-scheduling)"],
+    ["codeworthy(no-ambient-scheduling)"],
   );
   assert.match(after[0].message, /completion event/);
   assert.deepEqual(
@@ -148,11 +148,11 @@ test("deleting a justification leaves the prohibited operation failing", (t) => 
   );
   assert.equal(
     run("export const count = input as number;")[0].code,
-    "crap(no-unchecked-type-assertion)",
+    "codeworthy(no-unchecked-type-assertion)",
   );
   assert.equal(
     run("export const count = <number>input;")[0].code,
-    "crap(no-unchecked-type-assertion)",
+    "codeworthy(no-unchecked-type-assertion)",
   );
   assert.deepEqual(run("export const count = 1 as const;"), []);
   assert.deepEqual(run("export const count = 1 satisfies number;"), []);
@@ -171,7 +171,7 @@ test("scheduling checks recognize globals and respect local ownership", (t) => {
     "self.requestAnimationFrame?.(render)",
     "global.setInterval(render, 10)",
   ])
-    assert.equal(run(call)[0]?.code, "crap(no-ambient-scheduling)", call);
+    assert.equal(run(call)[0]?.code, "codeworthy(no-ambient-scheduling)", call);
 
   for (const source of [
     "export function update(setTimeout: () => void) { setTimeout(); }",
@@ -190,12 +190,12 @@ test("default policy, opt-in scheduling and report guidance use the real lint ru
     "// workaround\nsetTimeout(render, 0);",
   );
   const initial = qualityPolicy(repo);
-  assert.ok(initial.settings.rules.includes("crap/no-comments"));
+  assert.ok(initial.settings.rules.includes("codeworthy/no-comments"));
   assert.ok(
-    initial.settings.rules.includes("crap/no-unchecked-type-assertion"),
+    initial.settings.rules.includes("codeworthy/no-unchecked-type-assertion"),
   );
-  assert.ok(!initial.settings.rules.includes("crap/no-ambient-scheduling"));
-  assert.ok(initial.catalog.includes("crap/no-ambient-scheduling"));
+  assert.ok(!initial.settings.rules.includes("codeworthy/no-ambient-scheduling"));
+  assert.ok(initial.catalog.includes("codeworthy/no-ambient-scheduling"));
   assert.throws(
     () =>
       targets.parse({
@@ -217,7 +217,7 @@ test("default policy, opt-in scheduling and report guidance use the real lint ru
     revision: initial.revision,
     settings: {
       ...initial.settings,
-      rules: [...initial.settings.rules, "crap/no-ambient-scheduling"],
+      rules: [...initial.settings.rules, "codeworthy/no-ambient-scheduling"],
     },
     reason: "The project requires lifecycle-based coordination",
   });

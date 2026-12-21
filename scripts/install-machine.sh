@@ -7,12 +7,18 @@ if [[ $(uname -s) != Darwin ]]; then
   exit 1
 fi
 node_bin=$(command -v node)
-data="$HOME/.local/share/crap-mcp"
-label=com.crap-score.machine
+data="$HOME/.local/share/codeworthy"
+label=com.codeworthy.machine
+if [[ ! -e "$HOME/Library/LaunchAgents/$label.plist" && -f "$HOME/Library/LaunchAgents/com.crap-score.machine.plist" ]]; then
+  label=com.crap-score.machine
+fi
 domain="gui/$(id -u)"
 plist="$HOME/Library/LaunchAgents/$label.plist"
 url=http://127.0.0.1:47731
 umask 077
+if [[ ! -e "$data" && -d "$HOME/.local/share/crap-mcp" ]]; then
+  ln -s "$HOME/.local/share/crap-mcp" "$data"
+fi
 mkdir -p "$data/releases" "$(dirname "$plist")"
 
 if ! launchctl print "$domain/$label" >/dev/null 2>&1 && nc -z 127.0.0.1 47731; then
@@ -29,7 +35,7 @@ mkdir -p "$release/.agents"
 cp -R LICENSE README.md THIRD_PARTY_NOTICES.md dist dashboard languages .oxlintrc.json package.json package-lock.json "$release/"
 mkdir -p "$release/tools/oxlint" "$release/scripts"
 cp -R tools/oxlint/anti-slop "$release/tools/oxlint/"
-cp -R tools/oxlint/crap "$release/tools/oxlint/"
+cp -R tools/oxlint/codeworthy "$release/tools/oxlint/"
 cp scripts/dashboard.mjs scripts/ensure-service.sh scripts/connect-clients.sh scripts/opencode-config.mjs "$release/scripts/"
 cp -R .agents/skills "$release/.agents/"
 mkdir -p "$release/docs/examples" "$release/docs/scores"

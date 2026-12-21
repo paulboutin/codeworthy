@@ -3,7 +3,7 @@ name: codeworthy-security-review
 description: Review application source with Codeworthy's independent OWASP-mapped security checks. Use for a security baseline, patch comparison, dashboard report, or chat scorecard.
 ---
 
-If the installed macOS service is offline, run `bash ~/.local/share/crap-mcp/current/scripts/ensure-service.sh` and retry. On the machine service, call `register_project` with the absolute Git checkout root and use the returned `project` on every call. For a stdio connection verify the bound checkout and omit `project`. Read the machine's `get_project_settings` for enabled security rules and omissions. Do not change the policy to improve a score.
+If the installed macOS service is offline, run `bash ~/.local/share/codeworthy/current/scripts/ensure-service.sh` and retry. On the machine service, call `register_project` with the absolute Git checkout root and use the returned `project` on every call. For a stdio connection verify the bound checkout and omit `project`. Read the machine's `get_project_settings` for enabled security rules and omissions. Do not change the policy to improve a score.
 
 Before editing, call `scan_application_security` and retain its `snapshot` (a security snapshot, distinct from a change risk snapshot). Page findings and skipped files using the returned snapshot. For each significant match, inspect the reported file and line, trace inputs or configuration, and distinguish a review candidate from a confirmed vulnerability. Treat unassessed files and unmapped OWASP categories as gaps.
 

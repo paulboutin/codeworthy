@@ -22,7 +22,18 @@ git remote set-url origin git@github.com:paulboutin/codeworthy.git
 
 For HTTPS, use `git remote set-url origin https://github.com/paulboutin/codeworthy.git`. Update your checkout to the Codeworthy release, rerun `npm run install:machine` on macOS and start a new chat. Replace the `crap-` prefix with `codeworthy-` in saved skill prompts, including any project instructions.
 
-The installer reuses a matching `crap_score` connection. Fresh installs use `codeworthy`. Keep existing `.crap.json`, `.crap-team.json`, rule IDs and `CRAP_*` environment variables. The data directory and Git metadata paths stay the same so saved checks and snapshots remain available.
+The installer reuses a matching `crap_score` connection and existing data. Fresh installs use `codeworthy`. Saved checks and snapshots stay available. Use the following names for new projects.
+
+| Purpose | Current name | Legacy name |
+| --- | --- | --- |
+| Project configuration | `.codeworthy.json` | `.crap.json` |
+| Team manifest | `.codeworthy-team.json` | `.crap-team.json` |
+| Operational CI | `.codeworthy-operational-ci.json` | `.crap-operational-ci.json` |
+| Local reports | `.codeworthy-local/` | `.crap-local/` |
+| Environment variables | `CODEWORTHY_*` | `CRAP_*` |
+| Bundled lint rules | `codeworthy/*` | `crap/*` |
+
+For each configuration file, Codeworthy reads the current name first and falls back to the legacy name only when the current file is absent. It updates an existing legacy team manifest in place. To migrate, rename each existing file with Git and update scripts, saved prompts and CI artifact paths. Add `.codeworthy-local/` to your project’s `.gitignore` before generating reports. Rerun your coverage suite after renaming configuration files.
 
 | Command | Compatible alias |
 | --- | --- |
@@ -46,4 +57,4 @@ Security and accessibility can assess supported source without a coverage run. F
 
 From a server clone, run `npm ci` and `npm run machine`. Connect the agent’s HTTP MCP entry to `http://127.0.0.1:47731/mcp` and install the five directories from `.agents/skills/` in the client's supported skill directory. For a client that uses stdio, build the server and pass the target checkout as an argument to `dist/server.js`. [Connection examples](https://github.com/paulboutin/codeworthy#connect-an-agent).
 
-If you add an agent client after the macOS install, run `bash ~/.local/share/crap-mcp/current/scripts/connect-clients.sh` and start a new chat. To upgrade an existing installation, update the clone and run the machine installer again.
+If you add an agent client after the macOS install, run `bash ~/.local/share/codeworthy/current/scripts/connect-clients.sh` and start a new chat. To upgrade an existing installation, update the clone and run the machine installer again.

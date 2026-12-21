@@ -1,3 +1,4 @@
+import { teamFile } from "./paths.ts";
 import { operationalPolicy } from "./operational-schema.ts";
 import { palettePairs } from "./color-contrast.ts";
 import {
@@ -17,7 +18,6 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { z } from "zod";
 import {
-  teamFile,
   teamPath,
   directories,
   digest,
@@ -41,7 +41,7 @@ const defaults = Object.keys(lintTemplate.rules);
 
 export const catalog = [
   ...defaults,
-  "crap/no-ambient-scheduling",
+  "codeworthy/no-ambient-scheduling",
   "anti-slop/require-safety-comment-for-type-assertion",
   "eslint/eqeqeq",
   "eslint/no-console",
@@ -49,7 +49,12 @@ export const catalog = [
 ];
 
 const ruleList = z
-  .array(z.enum(catalog))
+  .array(
+    z
+      .string()
+      .transform((name) => name.replace(/^crap\//, "codeworthy/"))
+      .pipe(z.enum(catalog)),
+  )
   .max(catalog.length)
   .refine(
     (names) => new Set(names).size === names.length,
@@ -57,9 +62,9 @@ const ruleList = z
   )
   .refine(
     (names) =>
-      !names.includes("crap/no-comments") ||
+      !names.includes("codeworthy/no-comments") ||
       !names.includes("anti-slop/require-safety-comment-for-type-assertion"),
-    "The comment ban conflicts with required SAFETY comments. Use crap/no-unchecked-type-assertion instead of requiring a written justification.",
+    "The comment ban conflicts with required SAFETY comments. Use codeworthy/no-unchecked-type-assertion instead of requiring a written justification.",
   );
 
 export const targets = z
@@ -179,7 +184,11 @@ function saveState(repo: Repo, state: State, shared: boolean) {
   const parsed = stored.parse(state);
 
   if (shared)
-    writeJson(join(repo.root, teamFile), { version: 1, ...parsed }, true);
+    writeJson(
+      join(repo.root, teamFile(repo.root)),
+      { version: 1, ...parsed },
+      true,
+    );
   else writeJson(join(repo.local, "quality-policy.json"), parsed);
 }
 

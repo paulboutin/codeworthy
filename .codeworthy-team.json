@@ -74,8 +74,8 @@
       "anti-slop/no-unsafe-dictionary-type",
       "anti-slop/no-widen-then-assert",
       "anti-slop/require-readable-spacing",
-      "crap/no-comments",
-      "crap/no-unchecked-type-assertion"
+      "codeworthy/no-comments",
+      "codeworthy/no-unchecked-type-assertion"
     ],
     "omitDirectories": [],
     "packs": [],

@@ -63,7 +63,7 @@ A source directory belongs to one additional suite, or to the primary suite if i
 
 ## Provenance and failures
 
-Multi-suite receipts bind to the exact Git commit and all Git-visible inputs, including Xcode project and scheme files. A new commit invalidates current coverage even if source bytes happen to match. Stored function evidence identifies its coverage suite; the combined label lists all configured suites. An immutable copy of each accepted combined receipt lives under the checkout's Git metadata in `crap-mcp-local-v2/coverage-runs/`.
+Multi-suite receipts bind to the exact Git commit and all Git-visible inputs, including Xcode project and scheme files. A new commit invalidates current coverage even if source bytes happen to match. Stored function evidence identifies its coverage suite; the combined label lists all configured suites. An immutable copy of each accepted combined receipt lives under the checkout's Git metadata in `codeworthy-local-v2/coverage-runs/`.
 
 Every attempt retains checkpoints under `coverage-attempts/`. Failed or interrupted runs leave current combined evidence unavailable; prior receipt files remain intact for historical inspection. Project-check history retains each suite's status. Concurrent multi-suite recorders in the same checkout are refused. If a process is killed, inspect `coverage-lock/owner.json`, verify that process has ended, and remove only that stale lock directory before retrying. Never remove a live recorder's lock.
 

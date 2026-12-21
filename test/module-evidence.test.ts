@@ -21,7 +21,7 @@ import { scan, saved } from "../src/scan.ts";
 import { createServer } from "../src/service.ts";
 
 function fixture(t: { after(fn: () => void): void }) {
-  const root = mkdtempSync(join(tmpdir(), "crap-modules-"));
+  const root = mkdtempSync(join(tmpdir(), "codeworthy-modules-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   git(root, "init", "-b", "main");
   writeFileSync(join(root, ".gitignore"), "coverage/\n");
@@ -96,7 +96,7 @@ process.exitCode = result.status ?? 1;
   );
   const command = [process.execPath, "test/run.cjs"];
   writeFileSync(
-    join(root, ".crap.json"),
+    join(root, ".codeworthy.json"),
     JSON.stringify({
       suite: "module-guards",
       command,
@@ -189,7 +189,7 @@ test("native-only cards retain scoped passes and refuse stale, wrong-suite, chan
     checks: [[process.execPath, "-e", "process.exit(0)"]],
   };
 
-  writeFileSync(join(root, ".crap.json"), JSON.stringify(config));
+  writeFileSync(join(root, ".codeworthy.json"), JSON.stringify(config));
   const repo = repository(root);
   const baseline = await scan(repo, { done: 0, total: 0 }, new Map());
   writeFileSync(
@@ -245,7 +245,7 @@ test("native-only cards retain scoped passes and refuse stale, wrong-suite, chan
   });
   assert.equal(matchingCheck(repo, snapshot, [result]), undefined);
   config.checks = [[process.execPath, "-e", "process.exit(7)"]];
-  writeFileSync(join(root, ".crap.json"), JSON.stringify(config));
+  writeFileSync(join(root, ".codeworthy.json"), JSON.stringify(config));
   const failed = await projectCheck(repository(root), "guard failed");
   assert.equal(failed.outcome, "failed");
   const failedCard = await markdown(root, baseline.id);
@@ -261,7 +261,7 @@ test("a check that changes a non-parser input cannot bind its earlier native pas
   );
   writeFileSync(join(root, "plan.tf"), "# before\n");
   writeFileSync(
-    join(root, ".crap.json"),
+    join(root, ".codeworthy.json"),
     JSON.stringify({
       checks: [
         [

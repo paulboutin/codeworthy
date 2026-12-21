@@ -29,7 +29,7 @@ import { projectReport } from "../src/projects.ts";
 import { JSDOM } from "jsdom";
 
 test("replay failures and benchmark regressions survive sharing and a fresh clone", async (t) => {
-  const root = mkdtempSync(join(tmpdir(), "crap-team-"));
+  const root = mkdtempSync(join(tmpdir(), "codeworthy-team-"));
   const clone = root + "-clone";
   t.after(() => {
     rmSync(root, { recursive: true, force: true });
@@ -63,7 +63,7 @@ test("replay failures and benchmark regressions survive sharing and a fresh clon
   };
 
   writeFileSync(
-    join(root, ".crap.json"),
+    join(root, ".codeworthy.json"),
     JSON.stringify({
       experiments: [qa, bench],
       report: "out.info",
@@ -222,7 +222,7 @@ test("replay failures and benchmark regressions survive sharing and a fresh clon
     settings: { ...policy.settings, maxCrap: 20 },
   });
   assert.equal(
-    JSON.parse(readFileSync(join(clone, ".crap-team.json"), "utf8")).settings
+    JSON.parse(readFileSync(join(clone, ".codeworthy-team.json"), "utf8")).settings
       .maxCrap,
     20,
   );

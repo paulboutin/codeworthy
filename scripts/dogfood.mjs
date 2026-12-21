@@ -45,13 +45,13 @@ try {
   const started = performance.now();
 
   const inspection = await call("analyze_function_health", {
-    file: "src/crap-score.ts",
+    file: "src/change-risk.ts",
     symbol: "score",
   });
 
   const warm = performance.now();
   await call("analyze_function_health", {
-    file: "src/crap-score.ts",
+    file: "src/change-risk.ts",
     symbol: "score",
   });
   const warmMs = Math.round(performance.now() - warm);
@@ -59,7 +59,7 @@ try {
 
   const diff = await pages(
     "review_changes",
-    { base: process.env.CRAP_BASE ?? "HEAD" },
+    { base: process.env.CODEWORTHY_BASE ?? process.env.CRAP_BASE ?? "HEAD" },
     "findings",
   );
 

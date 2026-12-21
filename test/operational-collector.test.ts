@@ -42,7 +42,7 @@ import {
 } from "../src/operational-ci-run.ts";
 
 function directory(t: TestContext) {
-  const root = mkdtempSync(join(tmpdir(), "crap-collector-test-"));
+  const root = mkdtempSync(join(tmpdir(), "codeworthy-collector-test-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
 
   return root;
@@ -164,8 +164,8 @@ function archivedTarget(t: TestContext) {
   execFileSync("tar", ["-x", "-C", root], { input: archive });
   cpSync(resolve("src"), join(root, "src"), { recursive: true });
   cpSync(
-    resolve(".crap-operational-ci.json"),
-    join(root, ".crap-operational-ci.json"),
+    resolve(".codeworthy-operational-ci.json"),
+    join(root, ".codeworthy-operational-ci.json"),
   );
   writeFileSync(join(root, ".git/info/exclude"), "/node_modules\n");
   symlinkSync(resolve("node_modules"), join(root, "node_modules"), "dir");

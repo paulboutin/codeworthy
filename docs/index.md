@@ -42,7 +42,7 @@ These prompts use Codex syntax. In Claude Code, invoke the same skill with a sla
 
 | Score | What it answers |
 | --- | --- |
-| [Change Risk](scores/function-crap.md) | How risky is this function to change given its complexity and measured coverage? |
+| [Change Risk](scores/change-risk.md) | How risky is this function to change given its complexity and measured coverage? |
 | [Codeworthy Score](scores/session-health.md) | How did the functions affected by this patch score on the four code-quality measures? |
 | [Application security](scores/security.md) | Which enabled security patterns did the source scan find, and how much did each affect the score? |
 | [Accessibility](scores/accessibility.md) | How many evaluated source checks passed, and what still requires a person to check the running interface? |

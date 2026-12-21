@@ -11,7 +11,9 @@ export const page = {
 export const query = z.object({
   ...page,
   path: z.string().optional(),
-  rule: z.enum(["crap", "complexity", "nesting", "coverage"]).optional(),
+  rule: z
+    .enum(["change-risk", "crap", "complexity", "nesting", "coverage"])
+    .optional(),
   coverage: z
     .enum([
       "fresh",
@@ -44,6 +46,8 @@ function matches(h: Health, q: z.infer<typeof query>) {
 }
 
 export function backlog(repo: Repo, s: Snapshot, q: z.infer<typeof query>) {
+  const rule = q.rule === "change-risk" ? "crap" : q.rule;
+
   const rows = s.rows.flatMap((h) => {
     if (!matches(h, q)) return [];
 
@@ -51,7 +55,7 @@ export function backlog(repo: Repo, s: Snapshot, q: z.infer<typeof query>) {
       critical = repo.config.criticalPaths.some((p) => h.file.startsWith(p));
 
     return findings(h).flatMap((f) =>
-      !q.rule || q.rule === f.rule ? [{ ...h, ...f, changes, critical }] : [],
+      !rule || rule === f.rule ? [{ ...h, ...f, changes, critical }] : [],
     );
   });
 

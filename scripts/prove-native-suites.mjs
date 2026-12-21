@@ -11,7 +11,7 @@ import { scan } from "../dist/scan.js";
 if (process.platform !== "darwin")
   throw Error("This proof requires macOS, Swift/XCTest and xcrun llvm-cov");
 
-const root = mkdtempSync(join(tmpdir(), "crap-native-suites-"));
+const root = mkdtempSync(join(tmpdir(), "codeworthy-native-suites-"));
 
 function write(path, text) {
   writeFileSync(join(root, path), text);
@@ -91,7 +91,7 @@ xcrun llvm-cov export "$bin_path/NativeCoveragePackageTests.xctest/Contents/MacO
 );
 
 write(
-  ".crap.json",
+  ".codeworthy.json",
   JSON.stringify(
     {
       suite: "relay-unit",
@@ -198,7 +198,7 @@ console.log(
       functions: snapshot.rows.map((row) => ({
         file: row.file,
         coverage: row.coverage.percent,
-        crap: row.score,
+        changeRisk: row.score,
         suite: row.coverage.suite,
       })),
     },

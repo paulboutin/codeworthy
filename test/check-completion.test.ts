@@ -38,7 +38,7 @@ test("cancelled synthetic Swift input cannot contaminate the next parse", () => 
 });
 
 test("a non-cooperative scanner is terminated and never represented as passed", async (t) => {
-  const root = mkdtempSync(join(tmpdir(), "crap-worker-budget-"));
+  const root = mkdtempSync(join(tmpdir(), "codeworthy-worker-budget-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const entry = join(root, "stuck.mjs");
   writeFileSync(entry, "while (true) {}\n");
@@ -54,11 +54,11 @@ test("a non-cooperative scanner is terminated and never represented as passed", 
 });
 
 test("a killed checker leaves an unverified attempt before the suite finishes", (t) => {
-  const root = mkdtempSync(join(tmpdir(), "crap-interrupted-check-"));
+  const root = mkdtempSync(join(tmpdir(), "codeworthy-interrupted-check-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   git(root, "init", "-b", "main");
   writeFileSync(
-    join(root, ".crap.json"),
+    join(root, ".codeworthy.json"),
     JSON.stringify({
       command: [
         process.execPath,
@@ -88,7 +88,7 @@ test("a killed checker leaves an unverified attempt before the suite finishes", 
 });
 
 test("CLI pins nested Node to its runtime and keeps one logical attempt with immutable checkpoints", (t) => {
-  const root = mkdtempSync(join(tmpdir(), "crap-runtime-check-"));
+  const root = mkdtempSync(join(tmpdir(), "codeworthy-runtime-check-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   git(root, "init", "-b", "main");
   writeFileSync(
@@ -101,7 +101,7 @@ test("CLI pins nested Node to its runtime and keeps one logical attempt with imm
   writeFileSync(join(fake, "node"), "#!/bin/sh\nexit 99\n");
   chmodSync(join(fake, "node"), 0o755);
   writeFileSync(
-    join(root, ".crap.json"),
+    join(root, ".codeworthy.json"),
     JSON.stringify({
       report: "out.info",
       command: [

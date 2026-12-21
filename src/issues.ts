@@ -1,4 +1,4 @@
-import { ruleLabel } from "./crap-score.ts";
+import { ruleLabel } from "./change-risk.ts";
 import { DatabaseSync } from "node:sqlite";
 import { mkdirSync } from "node:fs";
 import { join } from "node:path";

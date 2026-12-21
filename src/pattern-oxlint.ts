@@ -85,7 +85,7 @@ export function lintMetrics(
   settings: Targets,
   sink: PatternSink,
 ): CheckRun["lint"] {
-  const temp = mkdtempSync(join(tmpdir(), "crap-lint-"));
+  const temp = mkdtempSync(join(tmpdir(), "codeworthy-lint-"));
 
   try {
     const config = join(temp, "config.json");
@@ -95,7 +95,7 @@ export function lintMetrics(
     );
 
     const policyPlugin = fileURLToPath(
-      new URL("../tools/oxlint/crap/index.ts", import.meta.url),
+      new URL("../tools/oxlint/codeworthy/index.ts", import.meta.url),
     );
 
     const rules = Object.fromEntries(
@@ -112,7 +112,7 @@ export function lintMetrics(
         ignorePatterns: lintTemplate.ignorePatterns,
         jsPlugins: [
           { name: "anti-slop", specifier: plugin },
-          { name: "crap", specifier: policyPlugin },
+          { name: "codeworthy", specifier: policyPlugin },
         ],
       }),
     );

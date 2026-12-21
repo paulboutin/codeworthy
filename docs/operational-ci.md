@@ -9,11 +9,11 @@ it is not a general application or production load test.
 
 GitHub's **Optional operational gate** workflow can be run manually from Actions.
 To run it automatically on pushes and pull requests, set the repository Actions
-variable `CRAP_OPERATIONAL_CI` to `true`. It is skipped by default. Making its job
+variable `CODEWORTHY_OPERATIONAL_CI` to `true`. It is skipped by default. Making its job
 a required branch-protection check is a separate repository administration choice.
 No workflow uses production credentials or the installed machine service.
 
-Review and commit `.crap-operational-ci.json` before enabling automation. The
+Review and commit `.codeworthy-operational-ci.json` before enabling automation. The
 bundled example requires performance and reliability scores of 100 against the
 existing local workload policy: p95 25 ms, p99 50 ms and restart recovery 1,000 ms.
 These remain **provisional engineering budgets**, not calibrated production SLOs.
@@ -60,7 +60,7 @@ old commit cannot silently transfer an earlier pass. Reports are re-evaluated fo
 freshness and the current policy. Import remains a declaration by its collector,
 not cryptographic attestation of arbitrary third-party artifacts.
 
-Each invocation writes a new `.crap-local/operational-ci/<run-id>/` directory with
+Each invocation writes a new `.codeworthy-local/operational-ci/<run-id>/` directory with
 `gate.json`, `report.md` and `evidence.json`. A collecting invocation also retains
 the original `collection/raw.json` and `collection/evidence.json`; startup and
 partial failures are retained. Errors produce `error.json`. CI uploads these

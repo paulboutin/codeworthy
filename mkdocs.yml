@@ -3,7 +3,7 @@ site_description: Review code changes, security, accessibility and operational h
 site_url: https://paulboutin.github.io/codeworthy/
 repo_url: https://github.com/paulboutin/codeworthy
 repo_name: paulboutin/codeworthy
-site_dir: .crap-local/docs-site
+site_dir: .codeworthy-local/docs-site
 theme:
   name: material
   font: false
@@ -34,7 +34,7 @@ nav:
       - Operational review: operational-health.md
       - Backlog triage: skills/backlog-triage.md
   - Score guides:
-      - Change Risk: scores/function-crap.md
+      - Change Risk: scores/change-risk.md
       - Codeworthy Score: scores/session-health.md
       - Scalability, performance and reliability: scores/operational.md
       - Application security: scores/security.md

@@ -39,7 +39,7 @@ function commit(root: string) {
 }
 
 function fixture(t: { after(fn: () => void): void }) {
-  const root = mkdtempSync(join(tmpdir(), "crap-suites-"));
+  const root = mkdtempSync(join(tmpdir(), "codeworthy-suites-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   git(root, "init", "-b", "main");
 
@@ -92,7 +92,7 @@ if (mode === 'tamper-' + suite) fs.appendFileSync('coverage/relay.info', '\\n');
     ],
   };
 
-  writeFileSync(join(root, ".crap.json"), JSON.stringify(config));
+  writeFileSync(join(root, ".codeworthy.json"), JSON.stringify(config));
   commit(root);
 
   return { root, config };
@@ -291,12 +291,12 @@ test("suite configuration cannot substitute commands, overlap ownership, reuse b
     /overlap/,
   );
   config.additionalSuites[0].report = "coverage/native.xcresult";
-  writeFileSync(join(root, ".crap.json"), JSON.stringify(config));
+  writeFileSync(join(root, ".codeworthy.json"), JSON.stringify(config));
   commit(root);
   mkdirSync(join(root, config.additionalSuites[0].report));
   assert.throws(() => run(root), /absent result bundle/);
   config.additionalSuites[0].report = "coverage/native.info";
-  writeFileSync(join(root, ".crap.json"), JSON.stringify(config));
+  writeFileSync(join(root, ".codeworthy.json"), JSON.stringify(config));
   writeFileSync(join(root, "native/unsupported.swift"), "func !!!\n");
   commit(root);
   repo = repository(root);
@@ -350,7 +350,7 @@ fs.writeFileSync('coverage/native.xcresult/archive.json', JSON.stringify({ 'nati
   );
   config.additionalSuites[0].command = [process.execPath, "bundle.cjs"];
   config.additionalSuites[0].report = "coverage/native.xcresult";
-  writeFileSync(join(root, ".crap.json"), JSON.stringify(config));
+  writeFileSync(join(root, ".codeworthy.json"), JSON.stringify(config));
   commit(root);
   const originalPath = process.env.PATH;
   process.env.PATH = join(root, "mock-bin") + ":" + originalPath;
@@ -384,7 +384,7 @@ fs.writeFileSync('coverage/native.xcresult/archive.json', JSON.stringify({ 'nati
     "-e",
     "console.log(require('fs').existsSync('coverage/native.xcresult') ? 'changed' : 'initial')",
   ];
-  writeFileSync(join(root, ".crap.json"), JSON.stringify(config));
+  writeFileSync(join(root, ".codeworthy.json"), JSON.stringify(config));
   commit(root);
   assert.throws(() => run(root), /Toolchain changed/);
   assert.ok((await current(root)).rows.every((row) => row.score === null));

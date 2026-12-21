@@ -1,3 +1,4 @@
+import { preferredName, projectFile, teamFile } from "./paths.ts";
 import { additionalSuite } from "./coverage-plan.ts";
 import { structurePolicy } from "./structure-policy.ts";
 import { createHash, randomUUID } from "node:crypto";
@@ -98,9 +99,11 @@ export function repository(path: string) {
 
   const config = loadConfig(root);
 
+  const gitDir = git(root, "rev-parse", "--absolute-git-dir").trim();
+
   const local = resolve(
-    git(root, "rev-parse", "--absolute-git-dir").trim(),
-    "crap-mcp-local-v2",
+    gitDir,
+    preferredName(gitDir, "codeworthy-local-v2", "crap-mcp-local-v2"),
   );
 
   const { packs, omitDirectories } = projectScope(root, local);
@@ -111,7 +114,10 @@ export function repository(path: string) {
     local,
     packs,
     omitDirectories,
-    store: resolve(common, "crap-mcp-v2"),
+    store: resolve(
+      common,
+      preferredName(common, "codeworthy-v2", "crap-mcp-v2"),
+    ),
   };
 }
 
@@ -144,13 +150,12 @@ const scopeSchema = z.object({
   omitDirectories: directories.default([]),
 });
 
-export const teamFile = ".crap-team.json";
-
 export function teamPath(root: string) {
-  const path = join(root, teamFile);
+  const name = teamFile(root);
+  const path = join(root, name);
 
   return lstatSync(path, { throwIfNoEntry: false })
-    ? safeFile(root, teamFile)
+    ? safeFile(root, name)
     : null;
 }
 
@@ -206,7 +211,7 @@ export function checkConfig(repo: Repo) {
 function loadConfig(root: string) {
   try {
     return configSchema.parse(
-      JSON.parse(readFileSync(safeFile(root, ".crap.json"), "utf8")),
+      JSON.parse(readFileSync(safeFile(root, projectFile(root)), "utf8")),
     );
   } catch (error) {
     if (error instanceof Error && isMissing(error))

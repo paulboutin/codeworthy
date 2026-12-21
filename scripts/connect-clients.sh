@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
-data="$HOME/.local/share/crap-mcp"
+data="$HOME/.local/share/codeworthy"
+legacy="$HOME/.local/share/crap-mcp"
 url="http://127.0.0.1:47731/mcp"
 script_dir=$(cd "$(dirname "$0")" && pwd -P)
 mode=${1:-connect}
@@ -10,13 +11,17 @@ for folder in "$HOME/.agents/skills" "${CLAUDE_CONFIG_DIR:-$HOME/.claude}/skills
   for skill in "$script_dir"/../.agents/skills/codeworthy-*; do
     source="$data/current/.agents/skills/${skill##*/}"
     dest="$folder/${source##*/}"
+    if [[ -L "$dest" && $(readlink "$dest") == "$legacy/current/.agents/skills/${skill##*/}" && -d "$legacy" && "$legacy" -ef "$data" ]]; then continue; fi
     if [[ ! -L "$dest" || $(readlink "$dest") != "$source" ]]; then
       if [[ -e "$dest" || -L "$dest" ]]; then echo "Existing skill at $dest" >&2; exit 1; fi
       if [[ $mode != --check ]]; then ln -s "$source" "$dest"; fi
     fi
     old="crap-${dest##*/codeworthy-}"
-    if [[ $mode != --check && -L "$folder/$old" && $(readlink "$folder/$old") == "$data/current/.agents/skills/$old" ]]; then
-      unlink "$folder/$old"
+    if [[ $mode != --check && -L "$folder/$old" ]]; then
+      target=$(readlink "$folder/$old")
+      if [[ $target == "$data/current/.agents/skills/$old" || $target == "$legacy/current/.agents/skills/$old" ]]; then
+        unlink "$folder/$old"
+      fi
     fi
   done
 done

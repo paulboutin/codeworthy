@@ -1,4 +1,4 @@
-import { findingLabel, ruleLabel, scoreEffect } from "./crap-score.ts";
+import { findingLabel, ruleLabel, scoreEffect } from "./change-risk.ts";
 import type { Health, Finding } from "./findings.ts";
 import type { Delta } from "./review.ts";
 import type { Snapshot } from "./scan.ts";

@@ -23,4 +23,4 @@ Suppose a query passes a template string containing a user-supplied ID directly 
 
 The Markdown chat card links to a standalone HTML file under **Detailed report**. Request a PNG export with `scorecard:true` when you need an image. In the dashboard, choose **Project settings → Recent checks → Open findings for this check** to inspect a recorded run. Older snapshots may have line references or aggregate counts only.
 
-To generate an offline dashboard, run `npm run dashboard -- /absolute/path/to/checkout` from the server clone. Open `.crap-local/dashboard.html` in the target checkout. Exported reports can contain excerpts of the source being assessed.
+To generate an offline dashboard, run `npm run dashboard -- /absolute/path/to/checkout` from the server clone. Open `.codeworthy-local/dashboard.html` in the target checkout. Exported reports can contain excerpts of the source being assessed.

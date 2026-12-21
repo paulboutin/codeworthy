@@ -22,7 +22,8 @@ const root = execFileSync(
   { encoding: "utf8" },
 ).trim();
 
-const destination = join(root, ".crap-local", "dashboard.html");
+const base = process.env.CODEWORTHY_BASE ?? process.env.CRAP_BASE;
+const destination = join(root, ".codeworthy-local", "dashboard.html");
 const client = new Client({ name: "report-dashboard", version: "1" });
 
 async function call(name, args) {
@@ -54,13 +55,13 @@ async function scanReport() {
 }
 
 async function diffReport(snapshot) {
-  const saved = process.env.CRAP_SNAPSHOT;
+  const saved = process.env.CODEWORTHY_SNAPSHOT ?? process.env.CRAP_SNAPSHOT;
 
-  if (!snapshot.commit && !process.env.CRAP_BASE && !saved) return null;
+  if (!snapshot.commit && !base && !saved) return null;
 
   const ref = saved
     ? "task snapshot " + saved.slice(0, 12)
-    : (process.env.CRAP_BASE ?? "HEAD");
+    : (base ?? "HEAD");
 
   const baseline = saved ? { snapshot: saved } : { base: ref };
   const first = await call("review_changes", { ...baseline, limit: 100 });
@@ -120,14 +121,14 @@ try {
   const security = dashboardSecurity(
     repo,
     process.env.SECURITY_SNAPSHOT,
-    process.env.CRAP_BASE ?? report.snapshot.commit,
+    base ?? report.snapshot.commit,
   );
 
   const result = {
     accessibility: dashboardAccessibility(
       repo,
       process.env.ACCESSIBILITY_SNAPSHOT,
-      process.env.CRAP_BASE ?? report.snapshot.commit,
+      base ?? report.snapshot.commit,
     ),
     patterns: linkPatterns(
       capturePatterns(repo, report.snapshot.input).data,

@@ -24,7 +24,7 @@ import { Projects, projectReport } from "../src/projects.ts";
 import { git, writeJson } from "../src/files.ts";
 
 test("one HTTP service isolates same-name checkouts across clients, dashboard selections and restart", async (t) => {
-  const dir = realpathSync(mkdtempSync(join(tmpdir(), "crap-machine-")));
+  const dir = realpathSync(mkdtempSync(join(tmpdir(), "codeworthy-machine-")));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const projects = new Projects(dir);
   const server = machineApp(projects).listen(0, "127.0.0.1");
@@ -206,7 +206,7 @@ test("one HTTP service isolates same-name checkouts across clients, dashboard se
   assert.match(await (await fetch(url)).text(), /Selected project health/);
   assert.throws(() => projects.register("."), /absolute/);
   const old = projects.desk(ids[0]);
-  writeFileSync(join(root, ".crap.json"), '{"suite":"integration"}');
+  writeFileSync(join(root, ".codeworthy.json"), '{"suite":"integration"}');
   const fresh = projects.desk(ids[0]);
   await fresh.current();
   assert.notEqual(fresh, old);
@@ -230,19 +230,19 @@ test("dashboard shows the saved scan during refresh and invalidates the full rep
   assert.equal((await fetch(recorded, { method: "HEAD" })).status, 204);
   assert.equal((await fetch(preview)).status, 204);
   writeFileSync(join(root, "code.ts"), "function savedFunction() {}");
-  writeFileSync(join(root, ".gitignore"), ".crap-local/\n");
-  writeFileSync(join(root, ".crap.json"), '{"suite":"audit-tests"}');
+  writeFileSync(join(root, ".gitignore"), ".codeworthy-local/\n");
+  writeFileSync(join(root, ".codeworthy.json"), '{"suite":"audit-tests"}');
   const repo = projects.repo(id);
   writeJson(join(repo.local, "coverage.json"), {
     files: { "code.ts": [[1, 1]] }, snapshot: fingerprint(repo), suite: "audit-tests",
     run: "test-run", at: new Date().toISOString(),
   });
   execFileSync(process.execPath, ["scripts/dashboard.mjs", root], {
-    env: { ...process.env, CRAP_BASE: "", CRAP_SNAPSHOT: "" },
+    env: { ...process.env, CODEWORTHY_BASE: "", CODEWORTHY_SNAPSHOT: "" },
   });
   const first = await (await fetch(url)).text();
   assert.equal(await (await fetch(url)).text(), first);
-  rmSync(join(root, ".crap.json"));
+  rmSync(join(root, ".codeworthy.json"));
   writeFileSync(join(root, "code.ts"), "function currentFunction() {}");
   const cached = await (await fetch(preview)).text();
   assert.match(cached, /"symbol":"savedFunction"/);

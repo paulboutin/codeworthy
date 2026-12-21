@@ -1,4 +1,4 @@
-import { scoreEffect } from "./crap-score.ts";
+import { scoreEffect } from "./change-risk.ts";
 import type { FindingDetail } from "./finding-detail.ts";
 import { z } from "zod";
 import { digest } from "./files.ts";

@@ -3,7 +3,7 @@ name: codeworthy-operational-review
 description: Review imported workload evidence for separate scalability, performance and reliability scores, compare operational runs, and identify source risks requiring measurement. Use for operational health and SLO reviews; ordinary code cleanup uses codeworthy-development-review.
 ---
 
-Use the connected MCP tools by their base names; clients may prefix them. On a macOS machine installation, run `bash ~/.local/share/crap-mcp/current/scripts/ensure-service.sh` before connecting. For a foreground installation, probe its documented health endpoint and start the local service if needed. Register the absolute Git checkout path with `register_project` and use that project ID throughout.
+Use the connected MCP tools by their base names; clients may prefix them. On a macOS machine installation, run `bash ~/.local/share/codeworthy/current/scripts/ensure-service.sh` before connecting. For a foreground installation, probe its documented health endpoint and start the local service if needed. Register the absolute Git checkout path with `register_project` and use that project ID throughout.
 
 Read `get_project_settings` and `get_operational_scorecard({project,format:"data"})`. The latter returns the repository identity and active policy hash used by evidence import. A project without a policy or imported evidence is unmeasured. Do not infer operational scores from Change Risk, passing builds, source scans or configured concurrency limits.
 

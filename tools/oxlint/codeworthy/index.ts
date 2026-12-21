@@ -136,7 +136,7 @@ const noAmbientScheduling = defineRule({
 });
 
 export default eslintCompatPlugin({
-  meta: { name: "crap" },
+  meta: { name: "codeworthy" },
   rules: {
     "no-comments": noComments,
     "no-unchecked-type-assertion": noUncheckedAssertion,

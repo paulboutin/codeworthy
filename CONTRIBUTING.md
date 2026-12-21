@@ -18,7 +18,7 @@ Use `npm test` while iterating. Before editing, save the starting commit with `b
 Before opening a pull request, run:
 
 ```sh
-CRAP_BASE="$base" npm run check
+CODEWORTHY_BASE="$base" npm run check
 ```
 
 This runs lint, builds the server, measures the designated test suite, runs the configured QA replay and benchmark, and reviews this repository through MCP. For a scoring or coverage change, run `npm run prove` to exercise the before/after example. For a parser or catalog change, run `npm run prove:packs` to exercise download, activation and scanning. The pack proof needs network access to fetch the pinned grammars.
@@ -34,9 +34,9 @@ For a language pack, follow the [catalog guide](languages/README.md). When addin
 The Markdown under `docs/` and navigation in `mkdocs.yml` build the GitHub Pages site. From the repository root, use an isolated Python 3.12 environment to preview a change.
 
 ```sh
-python3 -m venv .crap-local/docs-venv
-.crap-local/docs-venv/bin/python -m pip install mkdocs-material==9.6.21
-.crap-local/docs-venv/bin/python -m mkdocs serve
+python3 -m venv .codeworthy-local/docs-venv
+.codeworthy-local/docs-venv/bin/python -m pip install mkdocs-material==9.6.21
+.codeworthy-local/docs-venv/bin/python -m mkdocs serve
 ```
 
 Run `mkdocs build --strict` in that environment to check the published build. Documentation PRs run this check in CI. Merging a documentation change into `main` builds and deploys the site to GitHub Pages.

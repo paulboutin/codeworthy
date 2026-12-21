@@ -196,10 +196,10 @@ export function createServer(repo: Repo) {
 
 export function analysisServer(select: (id?: string) => Desk, shared: boolean) {
   const server = new McpServer(
-    { name: "crap-score-mcp", version: "0.1.0" },
+    { name: "codeworthy", title: "Codeworthy", version: "0.1.0" },
     {
       instructions:
-        "For behavioral repairs, reproduce the observed failure and add a regression test with an independently expected result that fails before the repair and passes after it. Fix the responsible API, lifecycle, state transition or validation boundary. A comment, suppression, arbitrary delay or wrapper around the same workaround is not repair evidence; do not leave a repair instruction for the next agent. When the durable project workflow changes, update its applicable AGENTS.md in place with the enforcing command or check, preserving existing conventions and keeping the correction scoped to the evidence. Keep detailed rationale in project documentation. Do not invent behavioral tests for documentation-only cleanup. Lint and CRAP scores cannot prove a root-cause repair; report missing evidence and run the project's configured checks before completion.",
+        "For behavioral repairs, reproduce the observed failure and add a regression test with an independently expected result that fails before the repair and passes after it. Fix the responsible API, lifecycle, state transition or validation boundary. A comment, suppression, arbitrary delay or wrapper around the same workaround is not repair evidence; do not leave a repair instruction for the next agent. When the durable project workflow changes, update its applicable AGENTS.md in place with the enforcing command or check, preserving existing conventions and keeping the correction scoped to the evidence. Keep detailed rationale in project documentation. Do not invent behavioral tests for documentation-only cleanup. Lint and change risk scores cannot prove a root-cause repair; report missing evidence and run the project's configured checks before completion.",
     },
   );
 
@@ -217,7 +217,7 @@ export function analysisServer(select: (id?: string) => Desk, shared: boolean) {
     "scan_code_patterns",
     {
       description:
-        "Run advisory TypeScript promise and SwiftLint checks, the project's Oxlint rules, and configured file-size/directory checks from .crap.json structure. File-level structure findings are enforced by project-check independently of CRAP scores. Page using the returned pattern snapshot.",
+        "Run advisory TypeScript promise and SwiftLint checks, the project's Oxlint rules, and configured file-size/directory checks from .crap.json structure. File-level structure findings are enforced by project-check independently of change risk scores. Page using the returned pattern snapshot.",
       inputSchema: {
         ...scope,
         ...page,
@@ -357,7 +357,7 @@ export function analysisServer(select: (id?: string) => Desk, shared: boolean) {
     "review_changes",
     {
       description:
-        "Review a session against its starting snapshot or revision. Use format=markdown for a text-only scorecard at completion and show the returned session health and raw CRAP changes in your reply.",
+        "Review a session against its starting snapshot or revision. Use format=markdown for a text-only scorecard at completion and show the returned Codeworthy Score and before-and-after Change Risk scores in your reply.",
       inputSchema: changes.extend(scope),
     },
     async (q) => {

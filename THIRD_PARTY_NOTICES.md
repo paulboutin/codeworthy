@@ -1,6 +1,6 @@
 # Third-party notices
 
-The [project MIT license](LICENSE) covers original CRAP Score MCP code, documentation, dashboard and agent skills. The following components retain their upstream licenses and copyright notices.
+The [project MIT license](LICENSE) covers original Codeworthy code, documentation, dashboard and agent skills. The following components retain their upstream licenses and copyright notices.
 
 ## Code and binaries distributed with this repository
 

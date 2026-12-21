@@ -39,7 +39,7 @@ function inspect(root: string) {
   return { result, findings: sink.data.findings };
 }
 
-test("structure checks reject misplaced and oversized files without changing CRAP", (t) => {
+test("structure checks reject misplaced and oversized files without changing risk scores", (t) => {
   const root = mkdtempSync(join(tmpdir(), "crap-structure-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   git(root, "init", "-b", "main");
@@ -62,7 +62,7 @@ test("structure checks reject misplaced and oversized files without changing CRA
   const before = capturePatterns(repository(root));
   assert.deepEqual(
     before.data.findings
-      .filter((f) => f.tool === "CRAP structure")
+      .filter((f) => f.tool === "Codeworthy structure")
       .map((f) => f.rule)
       .sort(),
     ["structure/allowed-path", "structure/max-lines"],
@@ -76,7 +76,7 @@ test("structure checks reject misplaced and oversized files without changing CRA
   );
   const after = capturePatterns(repository(root));
   assert.equal(
-    after.data.findings.filter((f) => f.tool === "CRAP structure").length,
+    after.data.findings.filter((f) => f.tool === "Codeworthy structure").length,
     0,
   );
   assert.equal(after.lint.error, null);

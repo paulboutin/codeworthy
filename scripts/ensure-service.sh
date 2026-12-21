@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 health="http://127.0.0.1:${CRAP_PORT:-47731}/health"
-healthy() { [[ $(curl -fsS --max-time 2 "$health" 2>/dev/null || true) == crap-score-mcp ]]; }
+healthy() { [[ $(curl -fsS --max-time 2 "$health" 2>/dev/null || true) == codeworthy ]]; }
 if [[ ${1:-} != --restart ]] && healthy; then exit 0; fi
 label=com.crap-score.machine
 domain="gui/$(id -u)"

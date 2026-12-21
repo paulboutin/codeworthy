@@ -1,4 +1,4 @@
-import { scoreEffect } from "./crap-score.ts";
+import { findingLabel, ruleLabel, scoreEffect } from "./crap-score.ts";
 import type { Health, Finding } from "./findings.ts";
 import type { Delta } from "./review.ts";
 import type { Snapshot } from "./scan.ts";
@@ -178,7 +178,7 @@ function evidence(doc: Document, r: Report) {
 function deltaDetail(doc: Document, row: Delta) {
   const change = details(
     doc,
-    row.symbol + " · " + (row.after ?? row.before)!.rule,
+    row.symbol + " · " + ruleLabel((row.after ?? row.before)!.rule),
   );
 
   if (row.before)
@@ -312,7 +312,7 @@ function describe(doc: Document, h: Row) {
 
   for (const f of h.findings)
     group.append(
-      findingDetails(doc, f.rule + " · " + f.value, {
+      findingDetails(doc, findingLabel(f), {
         ...f.detail,
         scoring: scoreEffect(h, f.rule),
       }),
@@ -442,7 +442,7 @@ function sessionRows(doc: Document, rows: Contribution[]) {
       ? Object.entries(c)
           .map(
             ([key, v]) =>
-              key +
+              ruleLabel(key) +
               " " +
               (v === null
                 ? "unmeasured"
@@ -464,7 +464,7 @@ function sessionRows(doc: Document, rows: Contribution[]) {
           ...r.detail,
           scoring: points,
         },
-        "Function CRAP " + score(r.before) + " → " + score(r.after),
+        "Change Risk " + score(r.before) + " → " + score(r.after),
       ),
     );
   }
@@ -498,7 +498,7 @@ function scorePanel(doc: Document, r: Report) {
     : "Select a starting commit or task snapshot.";
 
   for (const line of summary?.examples ?? [])
-    byId(doc, "score-examples").append(element(doc, "li", "CRAP " + line));
+    byId(doc, "score-examples").append(element(doc, "li", "Change Risk " + line));
 }
 
 function repositoryScores(doc: Document, functions: Row[]) {
@@ -510,7 +510,7 @@ function repositoryScores(doc: Document, functions: Row[]) {
   const label = byId(doc, "raw-scores");
 
   if (!peak) {
-    label.textContent = "No measured repository CRAP scores.";
+    label.textContent = "No measured repository change risk scores.";
 
     return;
   }
@@ -521,7 +521,7 @@ function repositoryScores(doc: Document, functions: Row[]) {
     2;
 
   label.textContent =
-    "Repository CRAP · median " +
+    "Repository change risk · median " +
     median.toFixed(2) +
     " · highest " +
     peak.score.toFixed(2) +
@@ -578,7 +578,7 @@ function projectHistory(doc: Document, r: Report) {
         change.at.slice(0, 10),
         ...change.added.map((rule) => "Enabled " + rule),
         ...change.removed.map((rule) => "Disabled " + rule),
-        "Maximum CRAP " + change.maxCrap,
+        "Maximum change risk " + change.maxCrap,
         "minimum coverage " + change.minCoverage + "%",
         change.reason,
       ]
@@ -861,7 +861,7 @@ function checkTargets(doc: Document, r: RecordedCheck, rows: Row[]) {
 
     if (h.score !== null && h.score > targets.maxCrap)
       why.push(
-        "CRAP " +
+        "Change Risk " +
           h.score.toFixed(2) +
           " exceeded the configured maximum of " +
           targets.maxCrap +
@@ -919,7 +919,7 @@ function patternEntry(doc: Document, item: Pattern) {
     "Verify",
     "Rerun " +
       item.tool +
-      " and the relevant tests. This finding does not change the CRAP score.",
+      " and the relevant tests. This finding has no effect on Change Risk.",
   );
   group.append(list);
 

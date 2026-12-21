@@ -1,6 +1,6 @@
 ---
-name: crap-backlog-triage
-description: Use a connected CRAP Score MCP server to choose a repository maintenance task from language-specific anti-patterns, complexity, nesting and test coverage.
+name: codeworthy-backlog-triage
+description: Use Codeworthy to choose a repository maintenance task from language-specific anti-patterns, complexity, nesting and test coverage.
 ---
 Use the connected MCP tools by their base names below; clients may prefix them with the server name. On a macOS machine installation, before connecting run `bash ~/.local/share/crap-mcp/current/scripts/ensure-service.sh`. It checks the local service and starts the installed launch agent if necessary. For a foreground installation, probe its configured /health endpoint and start the documented machine command if offline. Retry the MCP connection after it becomes healthy.
 

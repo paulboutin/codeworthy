@@ -2,7 +2,7 @@
 
 The gate returns a process exit code for explicitly configured measurements.
 It does not change scores or turn a scoped pass into full operational qualification.
-The bundled collection workflow measures CRAP MCP itself in disposable fixtures;
+The bundled collection workflow measures Codeworthy itself in disposable fixtures;
 it is not a general application or production load test.
 
 ## Enable it deliberately

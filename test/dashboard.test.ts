@@ -118,6 +118,7 @@ test("offline dashboard distinguishes risk from unscored, pages and filters, and
   assert.equal(inspection, cells[0].parentElement!.nextElementSibling);
   assert.equal(inspection.hidden, false);
   assert.equal(inspection.querySelector("td")!.colSpan, cells.length);
+  assert.match(inspection.textContent!, /Change Risk · 132\.00/);
   assert.match(inspection.textContent!, /How to address it/);
   assert.match(inspection.textContent!, /coverage gap adds 121 points/);
   assert.doesNotMatch(

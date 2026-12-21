@@ -17,7 +17,7 @@ function finding(
   action: string,
 ) {
   sink.add({
-    tool: "CRAP structure",
+    tool: "Codeworthy structure",
     file,
     rule: "structure/" + rule,
     line: null,

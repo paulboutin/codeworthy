@@ -29,7 +29,7 @@ Capture a worktree snapshot before editing if uncommitted changes exist. A revie
 | `update_project_settings` | Save revised settings using the current settings revision and a reason. |
 | `record_project_learning` | Record a finding and lesson using before/after check evidence. |
 
-Security, accessibility and CRAP use distinct snapshot IDs. Pass each starting snapshot back to its own review tool. Security and accessibility reviews also accept a pinned `current` snapshot for stable pagination.
+Security, accessibility and change risk use distinct snapshot IDs. Pass each starting snapshot back to its own review tool. Security and accessibility reviews also accept a pinned `current` snapshot for stable pagination.
 
 ## Operational evidence
 

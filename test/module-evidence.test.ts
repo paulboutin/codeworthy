@@ -204,7 +204,7 @@ test("native-only cards retain scoped passes and refuse stale, wrong-suite, chan
   assert.equal(result.outcome, "incomplete");
   assert.ok(result.evidence);
   const card = await markdown(root, baseline.id);
-  assert.match(card, /Unrated.*Session health/);
+  assert.match(card, /Unrated.*Codeworthy Score/);
   assert.match(card, /\*\*0\/1\*\*.*Unconfigured/);
   assert.match(card, /### Native checks/);
   assert.match(card, /process.exit\(0\).*✅ Passed/);

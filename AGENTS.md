@@ -1,8 +1,8 @@
-# Working on crap-mcp
+# Working on Codeworthy
 
-Use this server on its own source. In a fresh checkout run `npm ci && npm run build` first.
+Use Codeworthy on its own source. In a fresh checkout run `npm ci && npm run build` first.
 Before editing, save the current scan's snapshot ID (especially in a dirty worktree).
-The development review, backlog triage, application security and accessibility review skills are in .agents/skills/.
+The development review, backlog triage, application security, operational and accessibility review skills are in .agents/skills/.
 
 Run `npm run check` before finishing. It lints with every generic vendored anti-slop rule,
 builds TypeScript, records designated-suite coverage, and launches the built server over
@@ -34,5 +34,5 @@ between its child-process and restart tests. Keep their timeout assertions intac
 
 End each coding session by calling review_changes with the starting snapshot and
 format="markdown". Render its score heading and tables directly in the reply. Include its session score or unrated reason, evidence counts and
-a representative before/after CRAP score in the user-visible reply. If MCP is
+a representative before/after Change Risk (CRAP) score in the user-visible reply. If MCP is
 unavailable in the host, run npm run summary -- --markdown --snapshot <id> instead.

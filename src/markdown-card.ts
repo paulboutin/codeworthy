@@ -106,7 +106,7 @@ export function sessionMarkdown(
   checks: string[],
 ) {
   const lines = [
-    headline("Session health", summary.rating),
+    headline("Codeworthy Score", summary.rating),
     "",
     "| Functions scored | Test suite | QA replays | Benchmarks |",
     "| ---: | :--- | :--- | :--- |",
@@ -122,7 +122,7 @@ export function sessionMarkdown(
   if (summary.functions.length) {
     lines.push(
       "",
-      "### Function CRAP",
+      "### Change Risk",
       "",
       "| Function | Before | After | Change |",
       "| :--- | ---: | ---: | ---: |",

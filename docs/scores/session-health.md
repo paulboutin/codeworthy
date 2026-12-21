@@ -1,10 +1,10 @@
-# Session health
+# Codeworthy Score
 
 [Development review](../skills/development-review.md) grades the final state of the functions affected by a patch, relative to its starting snapshot or Git revision. **Higher is better, up to 10.** Each surviving affected function has equal weight.
 
 | Contribution per function | Points |
 | --- | ---: |
-| CRAP at or below 30 | 2.5 |
+| Change Risk at or below 30 | 2.5 |
 | Complexity below 10 | 2.5 |
 | Nesting depth below 4 | 2.5 |
 | Fraction of measured lines covered | 2.5 × coverage fraction |

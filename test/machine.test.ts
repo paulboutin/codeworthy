@@ -45,6 +45,9 @@ test("one HTTP service isolates same-name checkouts across clients, dashboard se
     }),
   );
 
+  assert.equal(clients[0].getServerVersion()?.name, "codeworthy");
+  assert.equal(await (await fetch(url + "/health")).text(), "codeworthy");
+
   async function call(
     client: Client,
     name: string,
@@ -163,6 +166,7 @@ test("one HTTP service isolates same-name checkouts across clients, dashboard se
     const page = await fetch(url + "/report/" + id);
     assert.equal(page.status, 200);
     const { document } = new JSDOM(await page.text()).window;
+    assert.equal(document.title, "Repository health · Codeworthy");
     const report = JSON.parse(document.getElementById("data")!.textContent!);
     assert.equal(report.functions[0].symbol, scans[i].items[0].symbol);
   }

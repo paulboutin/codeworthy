@@ -97,7 +97,7 @@ if (import.meta.main) {
   const [report, separator, command, ...args] = process.argv.slice(2);
 
   if (!report || separator !== "--" || !command)
-    throw Error("Usage: crap-coverage REPORT -- COMMAND [ARGS...]");
+    throw Error("Usage: codeworthy-coverage REPORT -- COMMAND [ARGS...]");
   console.log(
     JSON.stringify(record(repository(process.cwd()), report, command, args)),
   );

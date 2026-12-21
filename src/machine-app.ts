@@ -41,7 +41,7 @@ export function machineApp(projects: Projects) {
 
     next();
   });
-  app.get("/health", (_req, res) => res.type("text").send("crap-score-mcp"));
+  app.get("/health", (_req, res) => res.type("text").send("codeworthy"));
   app.get("/", (_req, res) =>
     res
       .type("html")

@@ -102,7 +102,7 @@ test("replay failures and benchmark regressions survive sharing and a fresh clon
     ["text"],
   );
   const body = z.object({ text: z.string() }).parse(markdown.content[0]).text;
-  assert.match(body, /^## .* · Session health/m);
+  assert.match(body, /^## .* · Codeworthy Score/m);
   assert.match(body, /0\/1 passed/);
   assert.match(body, /Replay · qa: passed → failed/);
   assert.match(body, /\[Detailed report\]\(/);
@@ -200,7 +200,7 @@ test("replay failures and benchmark regressions survive sharing and a fresh clon
     shared.lessons[0].evidence.join(" "),
     /previous 5.00 ms, change 5.00 ms/,
   );
-  assert.match(shared.lessons[0].evidence.join(" "), /Session health/);
+  assert.match(shared.lessons[0].evidence.join(" "), /Codeworthy Score/);
   assert.equal(shared.changes[0].reason, "Cover the divergent path");
   assert.equal(shared.checks[0], undefined);
 

@@ -1,8 +1,8 @@
-site_name: CRAP Score MCP
-site_description: Use agent skills to review code quality, application security, accessibility and color vision.
-site_url: https://paulboutin.github.io/crap-mcp/
-repo_url: https://github.com/paulboutin/crap-mcp
-repo_name: paulboutin/crap-mcp
+site_name: Codeworthy
+site_description: Review code changes, security, accessibility and operational health with Codeworthy’s local agent skills.
+site_url: https://paulboutin.github.io/codeworthy/
+repo_url: https://github.com/paulboutin/codeworthy
+repo_name: paulboutin/codeworthy
 site_dir: .crap-local/docs-site
 theme:
   name: material
@@ -22,20 +22,20 @@ markdown_extensions:
 extra_css:
   - guide.css
 nav:
+  - Start with Codeworthy: index.md
+  - Install and connect: getting-started.md
   - Multi-suite coverage: multi-suite-coverage.md
-  - Operational health: operational-health.md
   - Local operational experiment: operational-dogfood.md
   - Optional operational CI gate: operational-ci.md
-  - Start with a skill: index.md
-  - Install and connect: getting-started.md
   - Agent skills:
       - Development review: skills/development-review.md
       - Security review: skills/security-review.md
       - Accessibility review: skills/accessibility-review.md
+      - Operational review: operational-health.md
       - Backlog triage: skills/backlog-triage.md
   - Score guides:
-      - Function CRAP: scores/function-crap.md
-      - Session health: scores/session-health.md
+      - Change Risk: scores/function-crap.md
+      - Codeworthy Score: scores/session-health.md
       - Scalability, performance and reliability: scores/operational.md
       - Application security: scores/security.md
       - Accessibility: scores/accessibility.md
@@ -44,4 +44,5 @@ nav:
       - Read a finding: findings.md
       - Configure a checkout: settings.md
   - Reference:
+      - Source invariants: source-invariants.md
       - MCP tools: tools.md

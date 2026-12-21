@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Project settings</title>
+    <title>Project settings · Codeworthy</title>
     <style>
       * {
         box-sizing: border-box;
@@ -94,11 +94,11 @@
           <h2>Check targets</h2>
           <p>
             Each scored function must meet both targets. The report also shows
-            the standard CRAP risk bands so scores stay comparable across
+            the standard risk bands so scores stay comparable across
             projects.
           </p>
           <label
-            >Maximum CRAP
+            >Maximum change risk
             <input
               id="maxCrap"
               type="number"
@@ -210,7 +210,7 @@
             style="width: min(100%, 45em)"
           ></textarea>
           <p>
-            These directories are excluded from accessibility and security scans, CRAP analysis and bundled
+            These directories are excluded from accessibility and security scans, change risk analysis and bundled
             JavaScript/TypeScript lint. Native linters and test commands use
             their own configurations.
           </p>
@@ -280,7 +280,7 @@
               m.total +
               " functions scored · " +
               m.skipped +
-              " skipped files · highest CRAP " +
+              " skipped files · highest change risk " +
               (m.worst?.toFixed(2) ?? "—") +
               " · " +
               m.covered +
@@ -288,7 +288,7 @@
               m.executable +
               " measured lines covered · " +
               m.overCrap +
-              " over CRAP · " +
+              " above the risk limit · " +
               m.belowCoverage +
               " below coverage"
             : "Coverage evidence unavailable";
@@ -448,7 +448,7 @@
           row(
             by("changes"),
             new Date(c.at).toLocaleString() +
-              " · maximum CRAP " +
+              " · maximum change risk " +
               c.maxCrap +
               " · minimum coverage " +
               c.minCoverage +

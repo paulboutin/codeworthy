@@ -31,7 +31,7 @@ export function reportDocument(json: string) {
     )
     .replace("/* REPORT_JS */", () =>
       asset("../dist/report-view.js").replace(
-        'import { scoreEffect } from "./crap-score.js";',
+        'import { findingLabel, ruleLabel, scoreEffect } from "./crap-score.js";',
         () => asset("../dist/crap-score.js"),
       ),
     )

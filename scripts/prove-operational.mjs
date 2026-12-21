@@ -43,7 +43,7 @@ writeFileSync(
 
 git(root, "init", "-b", "main");
 
-git(root, "config", "user.name", "CRAP synthetic proof");
+git(root, "config", "user.name", "Codeworthy synthetic proof");
 
 git(root, "config", "user.email", "proof@example.invalid");
 

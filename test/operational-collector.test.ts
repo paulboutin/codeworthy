@@ -121,11 +121,23 @@ test("policy initialization preserves unrelated settings and refuses to replace 
   assert.match(harnessIdentity(), /^mcp-pinned-pages-v1:[a-f0-9]{64}$/);
 });
 
+test("collector recognizes Codeworthy and pre-rename checkouts before validating build output", (t) => {
+  const root = gitFixture(t);
+  mkdirSync(join(root, "dist"));
+  writeFileSync(join(root, "dist/tracked.js"), "");
+
+  for (const name of ["codeworthy", "crap-score-mcp"]) {
+    writeFileSync(join(root, "package.json"), JSON.stringify({ name }));
+    commit(root);
+    assert.throws(() => buildTarget(root), /Build output must be untracked/);
+  }
+});
+
 test("build identities reject dirty source, wrong projects and symlinked artifacts", (t) => {
   const root = gitFixture(t);
   writeFileSync(join(root, "package.json"), JSON.stringify({ name: "other" }));
   commit(root);
-  assert.throws(() => buildTarget(root), /only runs crap-score-mcp/);
+  assert.throws(() => buildTarget(root), /only runs Codeworthy/);
   const initial = sourceIdentity(root);
   writeFileSync(join(root, "new.ts"), "export const changed = 1;");
   assert.throws(() => sourceIdentity(root), /clean committed/);

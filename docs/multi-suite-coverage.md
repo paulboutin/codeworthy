@@ -48,13 +48,13 @@ Use a read-only `toolchain` command that prints the actual tool version. The rec
 4. Run the project checker from that checkout:
 
    ```bash
-   node /path/to/crap-mcp/dist/project-check.js "relay and native coverage"
+   node /path/to/codeworthy/dist/project-check.js "relay and native coverage"
    ```
 
    The recorder CLI also runs the entire configured plan while keeping the original primary command contract:
 
    ```bash
-   node /path/to/crap-mcp/dist/record.js apps/relay/coverage/lcov.info -- npm --prefix apps/relay run test:coverage
+   node /path/to/codeworthy/dist/record.js apps/relay/coverage/lcov.info -- npm --prefix apps/relay run test:coverage
    ```
 
 5. Review the saved baseline with `review_changes` and `format:"markdown"`. The card shows each coverage suite independently. An iOS pass cannot substitute for a relay failure; all suites are required. The project checker still runs its lint, QA, benchmark and source-analysis gates.
@@ -69,7 +69,7 @@ Every attempt retains checkpoints under `coverage-attempts/`. Failed or interrup
 
 This is local execution evidence, not a signed or hermetic build attestation. Ignored dependencies, external services and undeclared environment changes are outside the source fingerprint. Keep build settings and scripts tracked and specify the simulator/SDK/configuration used by the command. Do not configure a command that merely copies or touches an old report. There is no ingestion endpoint for arbitrary completed results, nor reuse of one suite's old receipt in a new combined run.
 
-Source CRAP and operational scores remain separate. XCTest or relay coverage does not establish latency, scalability or reliability scores.
+Change Risk and operational scores remain separate. XCTest or relay coverage does not establish latency, scalability or reliability scores.
 
 ## Reproduce the native proof
 

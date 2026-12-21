@@ -42,8 +42,8 @@ export function buildTarget(root: string) {
   const source = sourceIdentity(root);
   const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
 
-  if (pkg.name !== "crap-score-mcp")
-    throw Error("This collector only runs crap-score-mcp checkouts");
+  if (!["codeworthy", "crap-score-mcp"].includes(pkg.name))
+    throw Error("This collector only runs Codeworthy checkouts");
 
   if (git(root, "ls-files", "dist").trim())
     throw Error("Build output must be untracked");

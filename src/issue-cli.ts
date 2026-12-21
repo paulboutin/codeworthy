@@ -15,4 +15,5 @@ if (command === "publish" && project && id) {
   console.log(
     existsSync(join(repo.store, "github.sqlite")) ? sync(repo, github) : [],
   );
-else throw Error("Usage: crap-issues publish OWNER/REPO FINDING_ID | sync");
+else
+  throw Error("Usage: codeworthy-issues publish OWNER/REPO FINDING_ID | sync");

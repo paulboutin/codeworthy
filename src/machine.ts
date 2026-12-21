@@ -14,4 +14,4 @@ const server = machineApp(projects).listen(port, "127.0.0.1");
 
 await once(server, "listening");
 
-console.log("Local CRAP dashboard: http://127.0.0.1:" + port + "/");
+console.log("Local Codeworthy dashboard: http://127.0.0.1:" + port + "/");

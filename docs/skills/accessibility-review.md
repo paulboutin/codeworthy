@@ -3,7 +3,7 @@
 Use this skill for UI source, text contrast and color-coded states. One review produces two separate scores.
 
 ```text
-Use $crap-accessibility-review to check this UI. Show the accessibility
+Use $codeworthy-accessibility-review to check this UI. Show the accessibility
 and colorblind scores, failed contrast pairs, and what needs manual testing.
 ```
 

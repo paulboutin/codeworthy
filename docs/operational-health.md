@@ -1,6 +1,6 @@
 # Operational health
 
-Operational health measures a **named workload on a declared source, deployment and configuration**. It adds three independent axes, each **0–100, higher is better**: Scalability, Performance and Reliability. Function CRAP, session health, security and accessibility scores are unchanged. There is no overall average.
+Operational health measures a **named workload on a declared source, deployment and configuration**. It adds three independent axes, each **0–100, higher is better**: Scalability, Performance and Reliability. Change Risk, Codeworthy Score, security and accessibility scores are unchanged. There is no overall average.
 
 This first version imports aggregates from a separately run harness. It never starts a load test, fault injection, cloud operation or production measurement when asked for a score. Source rules identify review candidates and verification recipes; they cannot establish runtime capacity, latency or reliability.
 
@@ -8,7 +8,7 @@ A [local MCP dogfood collector](operational-dogfood.md) now exercises real pinne
 
 ## Start a review
 
-Use `$crap-operational-review` in Codex, `/crap-operational-review` in Claude Code, or ask OpenCode to use the skill. The machine installer includes this skill automatically.
+Use `$codeworthy-operational-review` in Codex, `/codeworthy-operational-review` in Claude Code, or ask OpenCode to use the skill. The machine installer includes this skill automatically.
 
 1. Register the current checkout. Read its settings and `get_operational_scorecard` with `format:"data"`.
 2. Define a version 1 policy in **Settings → Operational health**, or set `settings.operational` through `update_project_settings` with the current settings revision and a rationale. Blank/null disables the family. Other project settings are preserved. Team manifest includes this policy when shared; it does not export operational evidence.
@@ -84,7 +84,7 @@ Snapshots retain the exact parsed policy and evidence and are content-addressed 
 
 Workload-specific profiles can define capacity/headroom, efficiency, burst recovery and cost metrics, or startup, confirmation, acceptance, retrieval and active-loop timings. Proposed weighting families such as 40/20/25/15 for scalability or 40/25/25/10 for reliability are design choices requiring calibration. They are not built-in empirical standards. Choose paired p95/p99 weights explicitly. The example's scalar capacity ratio requires an independently measured sustained workload with its SLO gate passing; a configured limit is not sustainable capacity.
 
-The local collector and [optional operational CI gate](operational-ci.md) now exercise this contract for CRAP MCP itself. Production adapters, general workload execution, histogram merging, richer confidence methods and infrastructure analysis remain future extensions. Enabling an operational policy does not itself enable the CI gate or change the existing source CRAP gate.
+The local collector and [optional operational CI gate](operational-ci.md) now exercise this contract for Codeworthy itself. Production adapters, general workload execution, histogram merging, richer confidence methods and infrastructure analysis remain future extensions. Enabling an operational policy does not itself enable the CI gate or change the existing change risk gate.
 
 ## Tagged baselines and v1 compatibility
 

@@ -55,10 +55,10 @@ launchctl bootout "$domain/$label" 2>/dev/null || true
 if ! bash "$release/scripts/ensure-service.sh" --restart; then
   if [[ -n "$previous" ]]; then
     switch_release "$previous"
-    bash "$release/scripts/ensure-service.sh" --restart
+    bash "$previous/scripts/ensure-service.sh" --restart
   fi
   echo "Service did not start. See $data/service.log" >&2
   exit 1
 fi
 bash "$release/scripts/connect-clients.sh"
-echo "Local dashboard: $url/"
+echo "Codeworthy dashboard: $url/"
